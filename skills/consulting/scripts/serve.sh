@@ -189,6 +189,20 @@ for position, step in enumerate(steps, 1):
             fail("step %d is retired without a decision" % position)
 if opened > 1:
     fail("%d steps are open; at most one may have a null decision" % opened)
+web=re.compile(r"^https?://[^\s]+$")
+def check_peers(options, where):
+    for option in options if isinstance(options, list) else []:
+        if not isinstance(option, dict):
+            continue
+        if option.get("peers") is not None and not isinstance(option.get("peers"), str):
+            fail("%s option %r peers must be a string or absent" % (where, option.get("key")))
+        sources=option.get("sources")
+        if sources is None:
+            continue
+        if not isinstance(sources, list) or not all(isinstance(x, dict) and isinstance(x.get("name"), str) and isinstance(x.get("url"), str) and web.match(x["url"]) for x in sources):
+            fail("%s option %r sources must be a list of {name, url} with http(s) URLs" % (where, option.get("key")))
+for position, step in enumerate(steps, 1):
+    check_peers(step.get("options"), "step %d" % position)
 live=re.compile(r"^(https://[^\s/?#]+|http://127\.0\.0\.1(:[0-9]+)?)([/?#][^\s]*)?$")
 def check_live(value, where):
     if value is not None and not (isinstance(value, str) and live.match(value)):

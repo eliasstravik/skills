@@ -32,6 +32,7 @@ question and every dispatch.
 - **Prototype** — `page/prototype/` (or the scratch app's README), how to open it, and what each part shows.
 - **Decisions** — one line per decision, each linking its step and option
   (`[step 2](page/steps/02-tick-off.html#option=2)`), with the client's notes where they shaped it.
+  Other products are named here only as [prior art](prior-art.md#where-names-may-not-go) allows.
 - **What the prototype can't show** — data rules, limits, speed, platforms, what is stored.
 - **Constraints**
 - **Out of scope**
