@@ -152,3 +152,14 @@ decisions"). Changes:
   `focus-step` still PASS. Description unchanged (no trigger change).
 
 Manual frontmatter check: `name` and `description` unchanged. PASS.
+
+## Decided/open count (replaces "Question n of about m")
+
+- Header and page pill read `Question <n> · <decided> decided, <open> open`: decided = answered, unretired
+  steps; open = unanswered, unretired steps + `remaining`. No up-front total; the open count may grow; never
+  merge or skip nodes to keep it low. `remaining` keeps its old meaning, so old sessions resume and render
+  (checked on a copy of a real 2-step session: "Question 2 · 1 decided, 16 open").
+- New eval case `open-count` (evals.json id 3), `open-count.check.js` on the focus-step fixture, and
+  `no-of-about.sh` (no "of about" / "more to come" left). Run: one with-skill run of case 3; headers went
+  3, 3, 2, 1 open (answer 1 opened a new node), page pill matched the last header, no total stated.
+  Baseline arm not run: main's skill mandates "of about", which `no-of-about.sh` fails by construction.
