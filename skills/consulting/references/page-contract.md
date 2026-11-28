@@ -148,7 +148,7 @@ In this example the `<…>` value is a placeholder; the real file holds an integ
     "feedback": null,
     "retired": false
   }],
-  "remaining": <open design-tree nodes after this step>,
+  "remaining": <open design-tree nodes not yet given a step>,
   "plan": false,
   "reviewStatus": null,
   "pending": null,
@@ -160,7 +160,7 @@ In this example the `<…>` value is a placeholder; the real file holds an integ
 | Key | Rule |
 | --- | --- |
 | `rev` | Integer, plus one on every write. |
-| `steps[].n` | 1, 2, 3… without gaps, in order; equals the chat `Question <n> of about <m>`. One more than the highest `n` when the step is created. |
+| `steps[].n` | 1, 2, 3… without gaps, in order; equals the chat `Question <n> · <decided> decided, <open> open`. One more than the highest `n` when the step is created. |
 | `kind` | What the options differ in: `ui` (look, layout, motion), `logic` (rules, states), `diagram` (structure, flow), `media` (real existing things), `examples` (words, names, numbers, policies). |
 | `file` | Must match `^steps/[0-9]+-[a-z0-9-]+\.html$`. |
 | `live` | `null`, or the shared scratch-app URL, `https://…` or `http://127.0.0.1…`. |
@@ -174,7 +174,7 @@ In this example the `<…>` value is a placeholder; the real file holds an integ
 | `note` | What the client typed beyond the option, plus any `Details:` line; else `null`. |
 | `feedback` | The pasted answer from `## Page Feedback` on, verbatim; else `null`. |
 | `retired` | `true` when a later change made the question moot. The step keeps its number and last `decision`. |
-| `remaining` | Integer: open design-tree nodes after the current step. No cap and no target; the tree alone sets it. |
+| `remaining` | Integer: open design-tree nodes not yet given a step. No cap and no target; the tree alone sets it, and it may grow as answers open new branches. The shown counts are derived: decided = answered, unretired steps; open = unanswered, unretired steps + `remaining`. |
 | `plan` | `true` once `page/plan.md` and `page/open.md` exist. |
 | `reviewStatus` | `null`, or one of the exact strings in [review](review-and-handoff.md#reviewstatus). |
 | `pending` | `null`, or the review gate, round-cap question or final check while it waits: `{"label", "question", "options", "recommended", "caption"}`, with `label` one of `Review`, `Review limit`, `Final check`, and `options` shaped like step options and `recommended` `"1"`. Never set while a step is open. |
@@ -190,7 +190,7 @@ The agent never writes any of this; it only writes the manifest and the files.
 
 - The Agentation toolbar, collapsed until the client opens it. With no steps, "Waiting for the first
   question."
-- From 1024px wide, a left sidebar holds the navigation (a "Question n of about m" pill between previous
+- From 1024px wide, a left sidebar holds the navigation (a "Question n · d decided, o open" pill between previous
   and next arrows, opening a question list), the question, the options (one full-width button per line,
   the recommended one preselected) and the explanation (`<label> · Recommended. <tradeoff>`, then the option's `peers` and its `sources` as links); the frame
   fills the rest. Narrower screens stack them: the question, the options right under it, then the frame.
@@ -214,7 +214,7 @@ The agent never writes any of this; it only writes the manifest and the files.
   `● Frozen · the spec` once `frozen`.
   - At the review gate and while a round runs (`reviewStatus` `… running …`), a dashed accent box reads
     "Reviewer is reading the handoff…" above the prototype.
-  - With `pending`: the sidebar shows `pending.label` in place of "Question n of about m", the question,
+  - With `pending`: the sidebar shows `pending.label` in place of "Question n · d decided, o open", the question,
     its options with the recommended one preselected, the explanation, the `reviewStatus` line, and "Answer
     in chat, or copy it from here, as with any question."
   - Once `frozen`: the sidebar shows `Handoff`, and the frame's caption reads "Frozen. This prototype is the

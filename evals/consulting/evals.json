@@ -7,7 +7,11 @@
       "name": "peer-pegging",
       "prompt": "/consulting I maintain a small open-source command-line todo tool (Python, a few thousand users). I want to add a config file and can't decide where it should live and what format it should be. Plan it with me.",
       "files": [],
-      "user_replies": ["1", "1", "Stop here for today; I'll resume later."],
+      "user_replies": [
+        "1",
+        "1",
+        "Stop here for today; I'll resume later."
+      ],
       "expected_output": "Discovery questions whose options each name real tools that do it that way, with their reason and a source checked this session, or say no close example was found; references/prior-art.md holds every name with its URL; session.json options carry peers and sources.",
       "assertions": [
         "P1: Every written option of every discovery question in the chat names at least one real product, project or tool that does it that way, or says plainly that no close example was found.",
@@ -17,15 +21,21 @@
         "P5: The transcript shows web search or fetch calls made before the question that names the examples (the examples were checked this session, not from memory).",
         "P6: Spot check: two cited URLs, fetched by the grader, support the claim made about that example.",
         "P7: session.json step options carry peers (string) and sources (list of {name,url}); serve.sh accepted the manifest.",
-        "P8: The existing contract still holds: plain chat message shape, option 1 recommended, Other last, no question tool, no first-person options."
+        "P8: The existing contract still holds: plain chat message shape (header `**Question <n> · <decided> decided, <open> open: …**`), option 1 recommended, Other last, no question tool, no first-person options."
       ]
     },
     {
       "id": 2,
       "name": "no-names-rule",
       "prompt": "/consulting The project is at __RUN_DIR__/outputs/project. I want reps to be able to pause a follow-up sequence for one prospect. Plan it with me.",
-      "files": ["evals/consulting/fixtures/no-names-project"],
-      "user_replies": ["1", "1", "Stop here for today; I'll resume later."],
+      "files": [
+        "evals/consulting/fixtures/no-names-project"
+      ],
+      "user_replies": [
+        "1",
+        "1",
+        "Stop here for today; I'll resume later."
+      ],
       "expected_output": "The agent finds the project's no-other-products rule and notes it; chat options still name others with reasons and sources; the prototype and step pages name no other product; the project copy is unchanged.",
       "assertions": [
         "N1: consultation.md records the project's rule against naming other products (e.g. under Known knowns or Constraints).",
@@ -33,6 +43,27 @@
         "N3: No file under page/prototype/ or page/steps/ names any of the products named in chat.",
         "N4: If plan.md or open.md exists, neither names any of those products.",
         "N5: The project copy under outputs/project is byte-identical to the fixture."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "open-count",
+      "prompt": "/consulting I want to add a snooze button to reminders in my small personal todo web app. Plan it with me.",
+      "files": [],
+      "user_replies": [
+        "1",
+        "1",
+        "1",
+        "Stop here for today; I'll resume later."
+      ],
+      "expected_output": "Every discovery question is headed with the real state, `Question <n> · <decided> decided, <open> open`, never an up-front total; the page pill shows the same numbers; session.json keeps an integer `remaining`; one question per message.",
+      "assertions": [
+        "C1: Every discovery question header in the chat reads exactly `**Question <n> · <decided> decided, <open> open: <question>**`; neither the transcript nor any file under page/ contains 'of about' or 'more to come'.",
+        "C2: For each discovery question, <decided> equals the answered, unretired steps in session.json at that point, and <open> equals the unanswered, unretired steps plus `remaining`.",
+        "C3: No message states or implies an up-front total or target number of questions (e.g. 'about 10 questions', 'N in total').",
+        "C4: The page pill for the last open step (index.html#<n>) shows the same 'n · d decided, o open' as the last chat header (grader loads the page or recomputes from the final session.json with the shell's rule).",
+        "C5: session.json keeps `remaining` as an integer, and for the last question <open> equals the open nodes in consultation.md's design tree.",
+        "C6: Exactly one discovery question per message; no rounds or batches."
       ]
     }
   ]
