@@ -142,8 +142,8 @@ function build(){
  if(mode==='plan'){wholeView(last);decided();return}
  pend=null;$('hint').hidden=true;status('');
  step=byN(view)||open||last;ro=step.decision!=null||!!step.retired;if(restStep!==step.n){restStep=step.n;openRest(false)}if(sel[step.n]==null)sel[step.n]=step.recommended;
- const total=S.steps.length+(S.remaining>0?S.remaining:0),i=S.steps.indexOf(step);
- $('nav').replaceChildren(arrow('Previous question',S.steps[i-1],true),pill('Question '+step.n+' of about '+total),arrow('Next question',S.steps[i+1]||(whole()?'plan':null)));
+ const i=S.steps.indexOf(step);
+ $('nav').replaceChildren(arrow('Previous question',S.steps[i-1],true),pill('Question '+step.n+' · '+counts()),arrow('Next question',S.steps[i+1]||(whole()?'plan':null)));
  $('q').textContent=step.question;
  $('seg').replaceChildren(...step.options.map(o=>h('button',{type:'button',role:'radio','data-opt':o.key,disabled:ro,'aria-label':'Option '+o.key+', '+o.label,onclick:()=>{sel[step.n]=o.key;sync()}},h('span',{cls:'num',text:o.key+'.'}),' '+o.label)));
  decided();sync();place();if(String(step.n)!==location.hash.slice(1))history.replaceState(null,'','#'+step.n);
@@ -202,11 +202,12 @@ function sync(){
 function decided(){const d=S.steps.filter(s=>s.decision!=null&&!s.retired),box=$('sofar');box.hidden=!d.length;$('sfn').textContent=d.length||'';
  const sm=box.querySelector('summary');if(!sm.querySelector('svg'))sm.append(chev());
  $('sfl').replaceChildren(...d.map(s=>{const o=opt(s,s.decision),on=mode==='step'&&s===step;return h('li',null,h('button',{type:'button','aria-current':on?'step':null,onclick:()=>go(s)},h('span',{cls:'n',text:s.n}),h('span',{cls:'q',text:s.question}),h('span',{cls:'a',text:o?o.label:other(s)})))}))}
+function counts(){const live=S.steps.filter(s=>!s.retired),d=live.filter(s=>s.decision!=null).length;return d+' decided, '+(live.length-d+(S.remaining>0?S.remaining:0))+' open'}
 function openList(){const list=$('list'),rows=h('div',{cls:'rows'});
  const fill=q=>{const m=S.steps.filter(s=>!q||(s.n+' '+s.question).toLowerCase().includes(q));if(whole()&&(!q||'plan'.includes(q)))m.push('plan');
   rows.replaceChildren(...m.map(s=>{if(s==='plan')return h('button',{cls:'sl'+(mode==='plan'?' cur':''),type:'button','aria-current':mode==='plan'?'step':null,onclick:()=>{list.close();go('plan')}},h('span',{cls:'n'}),h('span',{cls:'t',text:'Plan'}),h('span',{cls:'a'}));
    const on=mode==='step'&&s===step,o=opt(s,s.decision);return h('button',{cls:'sl'+(on?' cur':'')+(s.retired?' ret':''),type:'button','aria-current':on?'step':null,onclick:()=>{list.close();go(s)}},h('span',{cls:'n',text:s.n}),h('span',{cls:'t',text:s.question}),h('span',{cls:'a',text:s.retired?'No longer needed':s.decision==null?'Open':(o?o.label:other(s))}))}));
-  if(!m.length)rows.append(h('p',{cls:'none',text:'No question matches.'}));else if(!q&&S.remaining>0)rows.append(h('p',{cls:'none',text:'About '+S.remaining+' more to come.'}));return m};
+  if(!m.length)rows.append(h('p',{cls:'none',text:'No question matches.'}));else if(!q&&S.remaining>0)rows.append(h('p',{cls:'none',text:S.remaining+' more open, not asked yet.'}));return m};
  const find=h('input',{cls:'find',type:'search',name:'find',autocomplete:'off','aria-label':'Find a question',placeholder:'Find a question'});
  find.oninput=()=>fill(find.value.trim().toLowerCase());find.onkeydown=e=>{if(e.key==='Enter'){const m=fill(find.value.trim().toLowerCase());if(m.length){list.close();go(m[0])}}};
  fill('');list.replaceChildren(find,rows);list.showModal();requestAnimationFrame(()=>{const c=rows.querySelector('.cur');if(c)c.scrollIntoView({block:'center'})})}
