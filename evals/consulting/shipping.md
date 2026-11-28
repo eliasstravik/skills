@@ -132,3 +132,23 @@ default, same on phone and desktop. "Decisions so far" unchanged.
   parts, option switching in both frames, divider reset on a new step, Agentation copy giving
   `Question 24: …` / `Answer: 2. On, brightness only`, no horizontal scroll at phone width.
   `check-step.sh` passes the fixture pages. Evals still not run as skill-creator runs (per "skip evals").
+
+## 2026-11-28 — name who does each option that way, and why
+
+Client wish: peg every decision against what others do and why ("immensely helpful as you're taking
+decisions"). Changes:
+
+- New `references/prior-art.md`: research the closest analogies at the start and per question, only
+  examples checked in a source opened this session, their stated reason or "not published", the cost where
+  shown, "No close example found" otherwise; notes in the consultation's `references/prior-art.md`.
+- `SKILL.md` steps 2, 6, 7, Inputs, Outputs, Exceptions, QC, References; `page-contract.md` manifest
+  `peers` and `sources`; `review-and-handoff.md` Decisions line.
+- Names stay out of the prototype always, and out of `plan.md`, `open.md` and the handoff when the client's
+  project forbids naming other products (Flowbound, Dealbound, Sendbound do).
+- The shell shows each option's `peers` and its sources as links (http(s) only); `serve.sh` refuses bad
+  `peers`/`sources`.
+- Evals: `evals.json` (peer-pegging, no-names-rule) run with- vs old-skill, see `iteration-1-results.md`;
+  page check `peers.check.js` with fixture `fixtures/peers/` PASS at 390×844, 768×1024, 1280×800;
+  `focus-step` still PASS. Description unchanged (no trigger change).
+
+Manual frontmatter check: `name` and `description` unchanged. PASS.
