@@ -34,7 +34,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(
 .head{display:grid;gap:8px;justify-items:center}
 h1{font-size:1.875rem;line-height:1.2;font-weight:600;letter-spacing:-.03em;margin:0;text-wrap:balance;max-width:28ch}
 .sub{margin:0;font-size:1rem;line-height:1.5;color:var(--muted);max-width:64ch;text-wrap:balance;min-height:1.5em}
-.sub b{color:var(--fg);font-weight:500}.sub i{font-style:normal;color:var(--accent);font-weight:500}
+.sub .peers{display:block;margin-top:.5em}.sub .srcs{display:block;font-size:.875rem}.sub a{color:inherit;text-decoration:underline;text-underline-offset:2px}.sub b{color:var(--fg);font-weight:500}.sub i{font-style:normal;color:var(--accent);font-weight:500}
 /* One page, one scroll: nothing scrolls inside anything. Each prototype frame takes its content's height (see grow());
    a live app on another origin reports its own height by postMessage, and 80dvh holds only until it does. */
 #app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}main{display:flex;flex-direction:column;padding-bottom:16px}main>iframe{width:100%;height:80dvh;border:0;display:block}
@@ -127,7 +127,10 @@ const liveOk=x=>{try{const u=new URL(String(x));return u.protocol==='https:'||(u
 const pendingOf=()=>{const p=S.pending;return p&&typeof p==='object'&&Array.isArray(p.options)&&p.options.length?p:null};
 function status(t){$('st').textContent=t?String(t):'';$('st').hidden=!t}
 function caption(el,t){el.textContent=t?String(t):'';el.hidden=!t}
-function explain(o,rec){return[h('b',{text:o.label}),' \u00b7 ',rec&&h('i',{text:'Recommended.'}),rec&&' ',o.tradeoff].filter(Boolean)}
+function explain(o,rec){return[h('b',{text:o.label}),' \u00b7 ',rec&&h('i',{text:'Recommended.'}),rec&&' ',o.tradeoff].concat(peers(o)).filter(Boolean)}
+/* Who else does it this way (option.peers) and where that was checked (option.sources): http(s) links only. */
+function peers(o){const t=typeof o.peers==='string'&&o.peers.trim(),L=(Array.isArray(o.sources)?o.sources:[]).filter(x=>x&&typeof x.name==='string'&&/^https?:\/\//i.test(String(x.url)));if(!t&&!L.length)return[];
+ const src=L.length?[h('span',{cls:'srcs'},'Sources: ',...L.flatMap((x,i)=>[i?', ':null,h('a',{href:String(x.url),target:'_blank',rel:'noopener noreferrer',text:x.name})]))]:[];return[h('span',{cls:'peers'},t||null,...src)]}
 function go(s){view=s==='plan'?'plan':s===cur_()?null:s.n;build()}
 function arrow(label,to,left){return h('button',{cls:'arr',type:'button','aria-label':label,disabled:!to,onclick:()=>to&&go(to)},chev(left))}
 function pill(text){return h('button',{cls:'where',type:'button','aria-haspopup':'dialog','aria-label':text+'. Show all questions',onclick:openList},h('span',{text}),chevDown())}
@@ -189,7 +192,7 @@ function sync(){
  const picked=opt(step,chosen()),else_=ro&&!picked,o=picked||opt(step,step.recommended)||step.options[0];
  document.querySelectorAll('#seg [data-opt]').forEach(b=>b.setAttribute('aria-checked',String(!else_&&chosen()===b.dataset.opt)));
  if(else_)$('sub').replaceChildren('You chose something else: ',h('b',{text:other(step)}));
- else if(o)$('sub').replaceChildren(...(ro?['You chose ',h('b',{text:o.key+'. '+o.label}),'. ',o.tradeoff]:explain(o,o.key===step.recommended)));
+ else if(o)$('sub').replaceChildren(...(ro?['You chose ',h('b',{text:o.key+'. '+o.label}),'. ',o.tradeoff,...peers(o)]:explain(o,o.key===step.recommended)));
  else $('sub').replaceChildren();
  if(!ro&&o&&liveOk(step.live)){const l=String(step.live),url=l+(l.includes('?')?'&':'?')+'variant='+encodeURIComponent(o.key);restUrl='';if(loaded!==url){loaded=url;frame.src=url}}
  else if(FILE.test(step.file)){const url=step.file+(o?'#option='+encodeURIComponent(o.key):'');if(loaded===step.file){try{frame.contentWindow.location.replace(url)}catch(e){}}else{loaded=step.file;veil();frame.src=url}restUrl=url;if(restOpen)loadRest()}

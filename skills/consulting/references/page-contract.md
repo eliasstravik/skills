@@ -138,8 +138,10 @@ In this example the `<…>` value is a placeholder; the real file holds an integ
     "kind": "ui",
     "file": "steps/02-tick-off.html",
     "live": null,
-    "options": [{"key": "1", "label": "Tap", "tradeoff": "One tap ticks it. Fast; easy to tick by mistake."},
-                {"key": "2", "label": "Hold", "tradeoff": "Press and hold for half a second. No accidental ticks."}],
+    "options": [{"key": "1", "label": "Tap", "tradeoff": "One tap ticks it. Fast; easy to tick by mistake.",
+                 "peers": "Like <A> and <B>: <their stated reason>.", "sources": [{"name": "<A> docs", "url": "https://…"}]},
+                {"key": "2", "label": "Hold", "tradeoff": "Press and hold for half a second. No accidental ticks.",
+                 "peers": "No close example found.", "sources": []}],
     "recommended": "1",
     "decision": null,
     "note": null,
@@ -164,7 +166,9 @@ In this example the `<…>` value is a placeholder; the real file holds an integ
 | `live` | `null`, or the shared scratch-app URL, `https://…` or `http://127.0.0.1…`. |
 | `options` | One to four written options, keys `"1"`, `"2"`… equal to the chat option numbers. The trailing `Other` is never listed. |
 | `label` | Short, a few words. The page stacks the options one per line under the question and wraps long labels. |
-| `tradeoff` | One or two short sentences. The chat option reads `<label>. <tradeoff>`. |
+| `tradeoff` | One or two short sentences. The chat option reads `<label>. <tradeoff>`. <peers>`. |
+| `peers` | One short sentence: who does it this way and why, or `No close example found.`, by [prior art](prior-art.md#in-the-options). Required on a discovery step's options; absent on `pending`. |
+| `sources` | `[{"name", "url"}]`, an `http(s)` source for each example in `peers`, each also in `references/prior-art.md`; `[]` when there is none. The page links them under the option. |
 | `recommended` | Always `"1"`: the recommended option is listed first, in chat and here. Earlier answered steps keep the key they had. |
 | `decision` | `null` until answered; then an option key, or `Other — <the client's exact words>`. |
 | `note` | What the client typed beyond the option, plus any `Details:` line; else `null`. |
@@ -188,7 +192,7 @@ The agent never writes any of this; it only writes the manifest and the files.
   question."
 - From 1024px wide, a left sidebar holds the navigation (a "Question n of about m" pill between previous
   and next arrows, opening a question list), the question, the options (one full-width button per line,
-  the recommended one preselected) and the explanation (`<label> · Recommended. <tradeoff>`); the frame
+  the recommended one preselected) and the explanation (`<label> · Recommended. <tradeoff>`, then the option's `peers` and its `sources` as links); the frame
   fills the rest. Narrower screens stack them: the question, the options right under it, then the frame.
 - **One scroll.** The page is the only thing that scrolls; nothing is pinned on narrow screens. Each frame
   takes its content's full height; a `live` app on another origin takes the height it reports
