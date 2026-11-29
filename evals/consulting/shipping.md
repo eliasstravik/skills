@@ -184,3 +184,7 @@ The page gets a plain, minimal look, built to match the frozen prototype of cons
   also rejects the decided/open wording. All pass; `redesign.check.js` fails the old shell as it should.
 - Old sessions: copies of four real sessions (45-step frozen, open step, plan without `frozen` key, the
   redesign consultation itself) render with the new shell at phone and desktop width, no sideways scroll.
+- Eval: one with-skill run of case 3 (open-count), state in the run folder. Headers: `Question 1 of 3`,
+  `2 of 3`, `3 of 4`, `4 of 5` (answers opened two new nodes); final session.json 4 steps + remaining 1,
+  and the page's count read `Question 4 of 5`, same as the last header. No older wording in the transcript
+  or page. Baseline not run: main's skill mandates the decided/open wording, which fails by construction.
