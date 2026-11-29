@@ -163,3 +163,24 @@ Manual frontmatter check: `name` and `description` unchanged. PASS.
   `no-of-about.sh` (no "of about" / "more to come" left). Run: one with-skill run of case 3; headers went
   3, 3, 2, 1 open (answer 1 opened a new node), page pill matched the last header, no total stated.
   Baseline arm not run: main's skill mandates "of about", which `no-of-about.sh` fails by construction.
+
+## 2026-11-29 — page redesign (from the frozen consulting-page-redesign prototype)
+
+The page gets a plain, minimal look, built to match the frozen prototype of consultation
+`consulting-page-redesign` (its `plan.md` decisions, step pages and prototype).
+
+- Shell (`assets/index.html`): one column on every width, no sidebar; top bar with the title and the count
+  `Question <n> of <m>` (m = every step, retired too, plus `remaining`) opening one question menu; no
+  arrows, no search box, no "Decisions so far" drawer. Options are choice cards (label, grey Recommended
+  badge on card 1, tradeoff, peers and source links inside, radio dot). The prototype sits in a bordered
+  box with a grey "Show the whole thing" row at its foot (one frame now, not two). One accent, blue, for
+  the picked card, focus and the `now` outline; the shell also draws old step pages' outline blue. The
+  comment button is restyled white, thin border, grey icon. Plan view: one scroll.
+- Skeleton and "What the shell shows" in `references/page-contract.md`; `SKILL.md` step 7 and Outputs.
+- Chat header back to `**Question <n> of <m>: …**`, replacing the decided/open count, never "about".
+- Checks: new `shell-structure.sh` (static: one column, no drawer/arrows/search, one accent, skeleton
+  tokens equal the shell's) and `redesign.check.js` on new fixture `fixtures/redesign/` (rendered, 390×844
+  and 1280×800); `open-count`, `focus-step`, `peers` checks rewritten for the new page; `no-of-about.sh`
+  also rejects the decided/open wording. All pass; `redesign.check.js` fails the old shell as it should.
+- Old sessions: copies of four real sessions (45-step frozen, open step, plan without `frozen` key, the
+  redesign consultation itself) render with the new shell at phone and desktop width, no sideways scroll.
