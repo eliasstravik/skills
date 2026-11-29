@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-recommended="1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habit app</title>
+<style>@font-face{font-family:InterVariable;font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.woff2") format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--bg2:#fafafa;--fg:#171717;--sub:#666;--line:rgb(0 0 0/.08);--line2:rgb(0 0 0/.14);--fill:#f2f2f2;--accent:#0070f3}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--bg2:#000;--fg:#ededed;--sub:#a1a1a1;--line:rgb(255 255 255/.1);--line2:rgb(255 255 255/.16);--fill:#1a1a1a;--accent:#3291ff}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/24px InterVariable,ui-sans-serif,system-ui,sans-serif;font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-font-smoothing:antialiased}
+@media(min-width:640px){body{font-size:14px;line-height:20px}}
+button,textarea,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;padding:16px}
+@media(min-width:640px){body{padding:24px}}
+.now{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.app{width:100%;max-width:340px;display:grid}
+.head{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 12px}.head span{color:var(--sub)}
+.list{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;width:100%;background:var(--bg);text-align:left}
+.tick{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);flex:none}
+.row.done .tick{background:var(--fg);border-color:var(--fg)}.row.done span:last-child{color:var(--sub);text-decoration:line-through}
+.add{padding:12px 2px 0;color:var(--sub)}
+</style>
+<body>
+<div class="app">
+<div class="head now" id="day"><b>Thursday</b><span id="done">1 of 3 done</span></div>
+<div class="list" id="list">
+<button type="button" class="row done" data-control><span class="tick"></span><span>Morning run</span></button>
+<button type="button" class="row" data-control><span class="tick"></span><span>Read 10 pages</span></button>
+<button type="button" class="row" data-control><span class="tick"></span><span>Drink water</span></button>
+</div>
+<div class="add" id="add">+ New habit</div>
+</div>
+<script>
+const K=["1","2"];
+function cur(){const k=new URLSearchParams(location.hash.slice(1)).get('option');return K.includes(k)?k:document.documentElement.dataset.recommended}
+function apply(){const k=cur();document.documentElement.dataset.option=k;document.querySelectorAll('[data-for]').forEach(e=>e.toggleAttribute('hidden',!e.dataset.for.split(' ').includes(k)));if(window.onOption)onOption(k)}
+addEventListener('hashchange',apply);
+/* ticking: option 1 one tap, option 2 press and hold */
+let t;const rows=[...document.querySelectorAll('.row')];
+function tick(r){r.classList.toggle('done');document.getElementById('done').textContent=document.querySelectorAll('.row.done').length+' of 3 done'}
+rows.forEach(r=>{r.addEventListener('click',()=>{if(document.documentElement.dataset.option!=='2')tick(r)});r.addEventListener('pointerdown',()=>{if(document.documentElement.dataset.option==='2')t=setTimeout(()=>tick(r),500)});r.addEventListener('pointerup',()=>clearTimeout(t))});
+apply();
+</script>
+</body>
+</html>

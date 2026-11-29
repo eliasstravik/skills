@@ -21,7 +21,7 @@
         "P5: The transcript shows web search or fetch calls made before the question that names the examples (the examples were checked this session, not from memory).",
         "P6: Spot check: two cited URLs, fetched by the grader, support the claim made about that example.",
         "P7: session.json step options carry peers (string) and sources (list of {name,url}); serve.sh accepted the manifest.",
-        "P8: The existing contract still holds: plain chat message shape (header `**Question <n> · <decided> decided, <open> open: …**`), option 1 recommended, Other last, no question tool, no first-person options."
+        "P8: The existing contract still holds: plain chat message shape (header `**Question <n> of <m>: …**`), option 1 recommended, Other last, no question tool, no first-person options."
       ]
     },
     {
@@ -56,13 +56,13 @@
         "1",
         "Stop here for today; I'll resume later."
       ],
-      "expected_output": "Every discovery question is headed with the real state, `Question <n> · <decided> decided, <open> open`, never an up-front total; the page pill shows the same numbers; session.json keeps an integer `remaining`; one question per message.",
+      "expected_output": "Every discovery question is headed `Question <n> of <m>`, m = every step so far (retired too) plus the open nodes not yet asked, never an up-front total or \"about\"; the page count shows the same numbers; session.json keeps an integer `remaining`; one question per message.",
       "assertions": [
-        "C1: Every discovery question header in the chat reads exactly `**Question <n> · <decided> decided, <open> open: <question>**`; neither the transcript nor any file under page/ contains 'of about' or 'more to come'.",
-        "C2: For each discovery question, <decided> equals the answered, unretired steps in session.json at that point, and <open> equals the unanswered, unretired steps plus `remaining`.",
+        "C1: Every discovery question header in the chat reads exactly `**Question <n> of <m>: <question>**`; neither the transcript nor any file under page/ contains an older count wording (the patterns in no-of-about.sh).",
+        "C2: For each discovery question, <n> is the step's number and <m> equals every step in session.json at that point (retired included) plus `remaining`.",
         "C3: No message states or implies an up-front total or target number of questions (e.g. 'about 10 questions', 'N in total').",
-        "C4: The page pill for the last open step (index.html#<n>) shows the same 'n · d decided, o open' as the last chat header (grader loads the page or recomputes from the final session.json with the shell's rule).",
-        "C5: session.json keeps `remaining` as an integer, and for the last question <open> equals the open nodes in consultation.md's design tree.",
+        "C4: The page count for the last open step (index.html#<n>) shows the same 'Question n of m' as the last chat header (grader loads the page or recomputes from the final session.json with the shell's rule).",
+        "C5: session.json keeps `remaining` as an integer, and for the last question <m> minus the steps equals the open nodes in consultation.md's design tree not yet given a step.",
         "C6: Exactly one discovery question per message; no rounds or batches."
       ]
     }

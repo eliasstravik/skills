@@ -3,216 +3,190 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Consulting</title>
-<style>@font-face{font-family:InterVariable;font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/InterVariable.woff2") format("woff2")}:root{color-scheme:light dark;--bg:#fff;--fg:#0a0a0a;--sub:#525252;--muted:#737373;--line:rgb(10 10 10/.08);--line2:rgb(10 10 10/.14);--fill:#f5f5f5;--accent:#c2410c;--ok:#15803d}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#fafafa;--sub:#d4d4d4;--muted:#a3a3a3;--line:rgb(255 255 255/.09);--line2:rgb(255 255 255/.16);--fill:#1c1c1c;--accent:#fb923c;--ok:#4ade80}}
+<style>@font-face{font-family:InterVariable;font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/InterVariable.woff2") format("woff2")}
+/* One accent (blue): the picked card, keyboard focus and the question's outline. Everything else is grey. */
+:root{color-scheme:light dark;--bg:#fff;--bg2:#fafafa;--fg:#171717;--sub:#666;--line:rgb(0 0 0/.08);--line2:rgb(0 0 0/.14);--fill:#f2f2f2;--accent:#0070f3}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--bg2:#000;--fg:#ededed;--sub:#a1a1a1;--line:rgb(255 255 255/.1);--line2:rgb(255 255 255/.16);--fill:#1a1a1a;--accent:#3291ff}}
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 InterVariable,ui-sans-serif,system-ui,sans-serif;font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-font-smoothing:antialiased}
-@media(min-width:640px){body{font-size:14px;line-height:1.7143}}
-button,textarea,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/24px InterVariable,ui-sans-serif,system-ui,sans-serif;font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-font-smoothing:antialiased}
+@media(min-width:640px){body{font-size:14px;line-height:20px}}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:0;padding:0;margin:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{flex:none}
 
-#app{isolation:isolate;min-height:100dvh;display:flex;flex-direction:column}
-header{padding:20px 20px 12px;display:grid;justify-items:center;gap:14px;text-align:center}
-.nav{display:flex;align-items:center;gap:4px}
-.nav .arr{width:28px;height:28px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--muted);position:relative}
-.nav .arr::after{content:"";position:absolute;inset:-8px}.nav .arr:disabled{opacity:.3;cursor:default}
-.where{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--fill);border-radius:999px;padding:6px 14px;color:var(--sub);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-dialog{border:0;border-radius:14px;background:var(--bg);color:var(--fg);padding:0;margin:68px auto 0;width:min(36rem,calc(100vw - 24px));max-height:min(32rem,calc(100dvh - 96px));box-shadow:0 0 0 1px var(--line2),0 16px 40px rgb(0 0 0/.16);overflow:hidden}
-dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(0 0 0/.25)}
-.find{border:0;border-bottom:1px solid var(--line);background:none;padding:14px 18px;display:block;width:100%;outline:0;border-radius:0}
-.find::placeholder{color:var(--muted)}.find::-webkit-search-cancel-button{display:none}
-.rows{flex:1;overflow:auto;padding:6px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-.rows::-webkit-scrollbar{width:10px}.rows::-webkit-scrollbar-thumb{background:var(--line2);border-radius:5px;border:3px solid var(--bg)}.rows::-webkit-scrollbar-track{background:transparent}
-.sl{display:grid;grid-template-columns:2.25rem minmax(0,1fr) minmax(0,auto);gap:0 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 12px;outline:0}
-.sl:hover,.sl:focus-visible{background:var(--fill)}
-.sl .n{color:var(--muted);font-variant-numeric:tabular-nums}
-.sl .t,.sl .a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sl .a{color:var(--muted);max-width:14rem}
-.sl.cur .t{font-weight:500}.sl.cur .a{color:var(--accent)}
-.none{margin:0;padding:10px 12px;color:var(--muted)}
-@media(prefers-color-scheme:dark){dialog{background:#141414;box-shadow:0 0 0 1px var(--line2)}.rows::-webkit-scrollbar-thumb{border-color:#141414}}
-@media(max-width:639px){dialog{margin-top:60px}.sl{grid-template-columns:2.25rem minmax(0,1fr);padding:9px 12px}.sl .a{grid-column:2;max-width:none}}
-.head{display:grid;gap:8px;justify-items:center}
-h1{font-size:1.875rem;line-height:1.2;font-weight:600;letter-spacing:-.03em;margin:0;text-wrap:balance;max-width:28ch}
-.sub{margin:0;font-size:1rem;line-height:1.5;color:var(--muted);max-width:64ch;text-wrap:balance;min-height:1.5em}
-.sub .peers{display:block;margin-top:.5em}.sub .srcs{display:block;font-size:.875rem}.sub a{color:inherit;text-decoration:underline;text-underline-offset:2px}.sub b{color:var(--fg);font-weight:500}.sub i{font-style:normal;color:var(--accent);font-weight:500}
-/* One page, one scroll: nothing scrolls inside anything. Each prototype frame takes its content's height (see grow());
-   a live app on another origin reports its own height by postMessage, and 80dvh holds only until it does. */
-#app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}main{display:flex;flex-direction:column;padding-bottom:16px}main>iframe{width:100%;height:80dvh;border:0;display:block}
-.cap{margin:0 auto;padding:8px 20px 0;font-size:.82rem;line-height:1.5;color:var(--muted);text-align:center;max-width:44ch;text-wrap:balance}
-.st{margin:0;font-size:.85rem;color:var(--muted);text-align:center}.hint{margin:0;font-size:.8rem;color:var(--muted);text-align:center}
-footer{padding:4px 20px 12px;display:grid;justify-items:center;gap:10px}
-/* Options sit right under the question, one per line, labels wrapped, never cut off. */
-.seg{display:grid;gap:2px;background:var(--fill);border-radius:12px;padding:3px;width:min(32rem,100%)}
-.seg button{display:flex;gap:6px;border:0;background:none;border-radius:9px;padding:9px 12px;font-weight:500;color:var(--muted);text-align:left;white-space:normal;overflow-wrap:anywhere;text-wrap:pretty;min-width:0}
-.seg button[aria-checked=true]{background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--line2),0 1px 2px rgb(0 0 0/.08)}
-.seg button:disabled{cursor:default}
-.seg .num{font-variant-numeric:tabular-nums;opacity:.6;font-weight:400;flex:none}
-.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:999px;padding:7px 16px;font-weight:500;white-space:nowrap;z-index:5}
-@media(prefers-color-scheme:dark){.seg button[aria-checked=true]{box-shadow:0 0 0 1px var(--line2)}}
-@media(max-width:639px){header{padding:14px 16px 8px;gap:10px}h1{font-size:1.5rem}.seg button{padding:11px 10px}}
-.sl.ret{opacity:.45}
-/* Decisions so far: one closed drawer, built from session.json; the question stays the focus. */
-/* Phone: after the prototype, so everything about the question comes first. */
-.sofar{order:1;width:min(32rem,calc(100% - 40px));margin:0 auto 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sofar summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;cursor:pointer;color:var(--sub);font-weight:500;border-radius:8px}
-.sofar summary::-webkit-details-marker{display:none}.sofar summary:hover{color:var(--fg)}
-.sofar summary .cnt{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
-.sofar summary svg{margin-left:auto;color:var(--muted);transform:rotate(90deg)}.sofar[open] summary svg{transform:rotate(-90deg)}
-.sofar ol{list-style:none;margin:0;padding:0 0 8px;display:grid;gap:2px}
-.sofar li button{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:0 8px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px 4px;line-height:1.5}
-.sofar li button:hover{background:var(--fill)}
-.sofar .n{color:var(--muted);font-variant-numeric:tabular-nums;grid-row:span 2}
-.sofar .q{color:var(--fg);font-weight:500;text-wrap:pretty}.sofar .a{color:var(--muted);text-wrap:pretty;overflow-wrap:anywhere}
-.sofar li button[aria-current] .q{color:var(--accent)}
-.plan{min-width:0;padding:8px 20px 0}
-.doc{max-width:44rem;margin:0 auto;overflow-wrap:break-word}
-.doc h2,.doc h3,.doc h4{font-weight:600;letter-spacing:-.03em;line-height:1.3;margin:1.6em 0 .4em;text-wrap:balance}
-.doc h2{font-size:1.5rem}.doc h3{font-size:1.25rem}.doc h4{font-size:1rem}
-.doc p,.doc ul,.doc ol{margin:0 0 1em}.doc ul,.doc ol{padding-left:1.5em}.doc li>ul,.doc li>ol{margin:0}
-.doc code{font:.875em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--fill);border-radius:8px;padding:.1em .35em}
-.doc pre{background:var(--fill);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:0 0 1em}.doc pre code{background:none;padding:0}
-.doc b{font-weight:600}.doc a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-.tw{overflow-x:auto;margin:0 0 1em}.doc table{border-collapse:collapse;min-width:100%}
-.doc th,.doc td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}.doc th{font-weight:600}
-.whole{display:grid;gap:10px;justify-items:center;margin:0 auto 32px}.whole .cap{padding:0}
-.badge{font-size:.8rem;font-weight:600;color:var(--accent)}.found{border:1.5px dashed var(--accent);border-radius:10px;padding:8px 10px;color:var(--accent);font-size:.8rem;text-align:center;width:min(22rem,100%)}.badge.frozen{color:var(--ok)}
-#proto,#rest{width:100%;height:80dvh;border:0;display:block}
-/* A step shows only its outlined part (.now); the rest of the prototype waits behind one divider, closed by default. */
+/* One column on every screen. The top bar scrolls away with the page; nothing is pinned. */
+#app{isolation:isolate}
+.top{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;border-bottom:1px solid var(--line)}
+.title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.count{position:relative;margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 6px 0 10px;border-radius:6px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.count::after{content:"";position:absolute;inset:-6px 0}.count:hover{background:var(--fill)}.count svg{color:var(--sub)}
+/* The question menu: opened from the count, in the page's flow (one scroll, no inner scroll area). */
+.menuwrap{display:flex;justify-content:flex-end;padding:8px 20px 0}
+.menu{width:360px;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 4px 12px rgb(0 0 0/.06),0 1px 2px rgb(0 0 0/.04);padding:4px;display:grid}
+.row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;padding:8px 10px;border-radius:6px;width:100%;text-align:left}
+.row:hover,.row[aria-current]{background:var(--fill)}
+.row .n{color:var(--sub);font-variant-numeric:tabular-nums}.row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .a{color:var(--sub);max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .a.open{color:var(--accent)}
+.row.ret{opacity:.5}
+.more{margin:0;padding:8px 10px;color:var(--sub)}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:720px;margin:0 auto;padding:32px 20px 96px}
+.ask{display:grid;gap:16px}
+.q{margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.lede,.st,.hint,.else{margin:0;color:var(--sub);text-wrap:pretty}.else b{color:var(--fg);font-weight:500}
+/* Options: choice cards, the tradeoff, who does it and the sources inside each; radio dot on the right. */
+.cards{display:grid;gap:8px}
+.card{display:flex;align-items:center;gap:16px;width:100%;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);cursor:pointer;overflow-wrap:anywhere}
+.card:hover{border-color:var(--sub)}
+.card.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.card[aria-disabled=true]{cursor:default}.card[aria-disabled=true]:not(.on){opacity:.5}.card[aria-disabled=true]:not(.on):hover{border-color:var(--line2)}
+.ct{display:grid;gap:2px;flex:1;min-width:0}.ct b{font-weight:500}.ct>span{color:var(--sub);text-wrap:pretty}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 6px;margin-left:8px;border-radius:999px;background:var(--fill);color:var(--sub);font-size:12px;line-height:16px;font-weight:500;vertical-align:1px}
+.ct .peer{display:block;margin-top:6px}
+.src a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.card.on .dot{border-color:var(--accent)}.card.on .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+/* The prototype in a bordered box; "Show the whole thing" is a grey row at its foot. */
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.panel iframe{width:100%;height:80dvh;border:0;display:block;background:var(--bg)}
+.foot{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg2);color:var(--sub);text-align:left}
+.foot:hover{color:var(--fg)}.foot svg{transition:transform .15s}.foot[aria-expanded=true] svg{transform:rotate(90deg)}
 #frame.veil{visibility:hidden}
-.restbar{display:flex;align-items:center;gap:12px;width:calc(100% - 40px);max-width:44rem;margin:24px auto 8px;color:var(--muted)}
-.restbar::before,.restbar::after{content:"";flex:1;border-top:1px solid var(--line2)}
-.restbar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);color:var(--sub);font-weight:500;white-space:nowrap}
-.restbar button:hover{color:var(--fg)}.restbar svg{transform:rotate(90deg)}.restbar button[aria-expanded=true] svg{transform:rotate(-90deg)}
-.doc+.doc{border-top:1px solid var(--line);margin-top:32px;padding-top:8px}
-@media(max-width:639px){.where{min-height:44px}.nav .arr{min-width:44px;min-height:44px}.plan{padding:4px 20px 0}}
-/* Narrow screens stack header, options, status, then the visual, and the whole page scrolls; nothing is pinned.
-   From 1024px a left sidebar holds everything but the visual. The sidebar stays in view while it fits the window;
-   a taller one scrolls with the page until its end shows (its top is set in place()). */
-.side{display:contents}.st{padding:0 20px}.hint{padding:0 20px 12px}
-@media(min-width:1024px){
-#app.split{display:grid;grid-template-columns:clamp(24rem,30vw,28rem) minmax(0,1fr);align-items:start}
-.split .side{display:flex;flex-direction:column;gap:16px;padding:24px;position:sticky;top:0}
-.split header,.split .head{display:contents}.split header{text-align:left}
-.split .nav{order:0;align-self:center;margin:0 0 8px}
-.split h1{order:1;font-size:1.5rem;line-height:1.3;max-width:none;text-wrap:pretty}
-.split footer{order:2;padding:0;display:block}.split .seg{width:100%}
-.split .sub{order:3;max-width:none;text-wrap:pretty}.split .st{order:4;padding:0}.split .hint{order:5;padding:0}
-.split .sofar{order:6;width:100%;margin:0}
-#app.split{padding-bottom:0}.split main{padding-bottom:calc(88px + env(safe-area-inset-bottom));min-width:0;min-height:100dvh;border-left:1px solid var(--line)}.split .plan{padding:40px 40px 0}
-}
+.found{border:1.5px dashed var(--accent);border-radius:8px;padding:8px 12px;color:var(--sub);text-align:center}
+/* plan.md and open.md, drawn with DOM nodes only. */
+.prose{overflow-wrap:break-word}
+.prose h2,.prose h3,.prose h4{margin:24px 0 8px;font-size:16px;line-height:24px;font-weight:600}.prose>:first-child{margin-top:0}
+.prose p,.prose ul,.prose ol{margin:0 0 16px}.prose ul,.prose ol{padding-left:20px}.prose li{margin:4px 0}.prose li>ul,.prose li>ol{margin:0}
+.prose code{font:.875em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--fill);border-radius:6px;padding:.1em .35em}
+.prose pre{background:var(--fill);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:0 0 16px}.prose pre code{background:none;padding:0}
+.prose b{font-weight:600}.prose a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.tw{overflow-x:auto;margin:0 0 16px}.prose table{border-collapse:collapse;min-width:100%}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}.prose th{font-weight:600}
+.hr{border:0;border-top:1px solid var(--line);margin:0}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:999px;padding:6px 14px;font-weight:500;white-space:nowrap;z-index:5}
+/* Phone, below 640px: title hidden, the count on the left, 16px sides, question 20px. */
+@media(max-width:639px){.top{padding:0 16px}.title{display:none}.count{margin-left:-10px;margin-right:auto}
+.top:has(.count[hidden]) .title{display:block}.menuwrap{padding:8px 12px 0}.menu{width:100%}.row .a{max-width:8rem}main{gap:20px;padding:24px 16px 88px}.q{font-size:20px;line-height:28px}}
 </style>
 <body>
 <div id="app">
-<div class="side"><header><nav class="nav" id="nav" data-feedback-toolbar></nav><div class="head"><h1 id="q"></h1><p class="sub" id="sub" aria-live="polite"></p></div></header>
-<footer id="foot" data-feedback-toolbar hidden><div class="seg" id="seg" role="radiogroup" aria-label="Options"></div></footer><p class="st" id="st" hidden></p><p class="hint" id="hint" hidden>Answer in chat, or copy it from here, as with any question.</p><details class="sofar" id="sofar" data-feedback-toolbar hidden><summary><span>Decisions so far</span><span class="cnt" id="sfn"></span></summary><ol id="sfl" role="list"></ol></details></div>
-<main><iframe id="frame" title="This question's part of the prototype" hidden></iframe><div class="restbar" id="restbar" data-feedback-toolbar hidden><button type="button" id="restbtn" aria-expanded="false" aria-controls="rest"><span>The whole thing</span></button></div><iframe id="rest" title="The whole prototype at this question" hidden></iframe><div class="plan" id="plan" hidden><div class="whole"><p class="cap" id="wcap" hidden></p><span class="badge" id="badge"></span><div class="found" id="rev" hidden>Reviewer is reading the handoff…</div><iframe id="proto" title="The whole prototype"></iframe></div><div class="doc" id="doc"></div><div class="doc" id="odoc" hidden></div></div></main>
+<header class="top"><span class="title" id="title"></span><button class="count" id="count" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu" data-feedback-toolbar hidden><span id="cnt"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+<div class="menuwrap" id="menu" data-feedback-toolbar hidden><div class="menu" id="rows" role="list" aria-label="All questions"></div></div>
+<main>
+<div class="ask"><h1 class="q" id="q"></h1><p class="lede" id="lede" hidden></p>
+<div class="cards" id="cards" role="radiogroup" aria-labelledby="q" data-feedback-toolbar hidden></div>
+<p class="else" id="else" hidden></p><p class="st" id="st" hidden></p><p class="hint" id="hint" hidden>Answer in chat, or copy it from here, as with any question.</p></div>
+<div class="found" id="rev" hidden>Reviewer is reading the handoff…</div>
+<div class="panel" id="panel" hidden><iframe id="frame" title="This question's part of the prototype"></iframe><button class="foot" id="restbtn" type="button" aria-expanded="false" data-feedback-toolbar hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Show the whole thing</span></button></div>
+<div class="panel" id="wpanel" hidden><iframe id="proto" title="The whole prototype"></iframe></div>
+<div class="prose" id="doc" hidden></div><hr class="hr" id="hr" hidden><div class="prose" id="odoc" hidden></div>
+</main>
 </div>
-<dialog id="list" aria-label="All questions" data-feedback-toolbar></dialog><div id="agn"></div>
+<div id="agn"></div>
 <script>(()=>{
-const h=(t,p,...k)=>{const e=document.createElement(t);for(const a in p||{}){const v=p[a];if(v==null||v===false)continue;if(a==='text')e.textContent=v;else if(a==='cls')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}for(const c of k)if(c)e.append(c);return e};
-function chev(left){const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('viewBox','0 0 6 10');s.setAttribute('width','6');s.setAttribute('height','10');s.setAttribute('fill','none');s.setAttribute('aria-hidden','true');if(left)s.style.transform='rotate(180deg)';const p=document.createElementNS(N,'path');p.setAttribute('d','m1 1 4 4-4 4');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.append(p);return s}
-function chevDown(){const c=chev();c.style.transform='rotate(90deg)';return c}
+const h=(t,p,...k)=>{const e=document.createElement(t);for(const a in p||{}){const v=p[a];if(v==null||v===false)continue;if(a==='text')e.textContent=v;else if(a==='cls')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else e.setAttribute(a,v===true?'':v)}for(const c of k)if(c!=null&&c!==false)e.append(c);return e};
 const FILE=/^steps\/[0-9]+-[a-z0-9-]+\.html$/,STEPLINK=/^page\/(steps\/[0-9]+-[a-z0-9-]+\.html(?:#option=[A-Za-z0-9_-]+)?)$/,MEDIALINK=/^page\/(media\/[A-Za-z0-9._-]+\.(?:png|jpe?g|gif|webp|avif|mp4|webm|mp3|wav|ogg))$/i;
 const $=id=>document.getElementById(id),frame=$('frame');
 /* view: null follows the session (open question, else the plan, else the last question); a number or 'plan' is the client's own pick. */
-let restOpen=false,restUrl='',restLoaded='',restStep=null,veilT;
+let restOpen=false,restStep=null,veilT;
 let S=null,raw='',sig='',view=null,mode='wait',sel={},step=null,ro=false,loaded='',planRaw=null,openRaw=null,planKey='',pend=null,pendKey='',protoSrc='',protoRaw=null;
 const cur_=()=>S.steps.find(s=>s.decision==null&&!s.retired),byN=n=>S.steps.find(s=>s.n===n);
 const opt=(s,k)=>s.options.find(o=>o.key===k);
-const other=s=>String(s.decision).replace(/^Other\s*[\u2014\u2013-]\s*/,'');
+const other=s=>String(s.decision).replace(/^Other\s*[—–-]\s*/,'');
 const shown=s=>{const o=opt(s,s.decision);return o?o.key+'. '+o.label:other(s)};
 const chosen=()=>ro?step.decision:sel[step.n];
 const whole=()=>!!(S.plan||S.pending||S.frozen);
 const liveOk=x=>{try{const u=new URL(String(x));return u.protocol==='https:'||(u.protocol==='http:'&&u.hostname==='127.0.0.1')}catch(e){return false}};
 const pendingOf=()=>{const p=S.pending;return p&&typeof p==='object'&&Array.isArray(p.options)&&p.options.length?p:null};
-function status(t){$('st').textContent=t?String(t):'';$('st').hidden=!t}
-function caption(el,t){el.textContent=t?String(t):'';el.hidden=!t}
-function explain(o,rec){return[h('b',{text:o.label}),' \u00b7 ',rec&&h('i',{text:'Recommended.'}),rec&&' ',o.tradeoff].concat(peers(o)).filter(Boolean)}
+function line(el,t){el.textContent=t?String(t):'';el.hidden=!t}
+/* "Question <n> of <m>": m is every step, retired ones too (so n never exceeds m), plus the open nodes not yet asked. */
+function total(){return S.steps.length+(S.remaining>0?Math.floor(S.remaining):0)}
+function setCount(t){$('cnt').textContent=t;$('count').hidden=!t;$('count').setAttribute('aria-label',t+'. Show all questions');if(!t)menu(false)}
 /* Who else does it this way (option.peers) and where that was checked (option.sources): http(s) links only. */
-function peers(o){const t=typeof o.peers==='string'&&o.peers.trim(),L=(Array.isArray(o.sources)?o.sources:[]).filter(x=>x&&typeof x.name==='string'&&/^https?:\/\//i.test(String(x.url)));if(!t&&!L.length)return[];
- const src=L.length?[h('span',{cls:'srcs'},'Sources: ',...L.flatMap((x,i)=>[i?', ':null,h('a',{href:String(x.url),target:'_blank',rel:'noopener noreferrer',text:x.name})]))]:[];return[h('span',{cls:'peers'},t||null,...src)]}
-function go(s){view=s==='plan'?'plan':s===cur_()?null:s.n;build()}
-function arrow(label,to,left){return h('button',{cls:'arr',type:'button','aria-label':label,disabled:!to,onclick:()=>to&&go(to)},chev(left))}
-function pill(text){return h('button',{cls:'where',type:'button','aria-haspopup':'dialog','aria-label':text+'. Show all questions',onclick:openList},h('span',{text}),chevDown())}
+function peers(o){const t=typeof o.peers==='string'&&o.peers.trim(),L=(Array.isArray(o.sources)?o.sources:[]).filter(x=>x&&typeof x.name==='string'&&/^https?:\/\//i.test(String(x.url)));if(!t&&!L.length)return null;
+ const src=L.length?h('span',{cls:'src'},...L.flatMap((x,i)=>[i?', ':null,h('a',{href:String(x.url),target:'_blank',rel:'noopener noreferrer',text:x.name,onclick:e=>e.stopPropagation()})])):null;
+ return h('span',{cls:'peer'},t||null,t&&src?' ':null,src)}
+/* One card per option: "<key>. <label>" (+ the grey Recommended badge on option 1), the tradeoff, peers and sources, a radio dot. */
+function cards(list,rec,on,pick,locked){const box=$('cards');box.hidden=!list.length;
+ const els=list.map(o=>{const is=o.key===on;return h('div',{cls:'card'+(is?' on':''),role:'radio','data-opt':o.key,'aria-checked':String(is),'aria-disabled':locked?'true':null,tabindex:'-1',
+  onclick:()=>{if(!locked)pick(o.key)}},h('span',{cls:'ct'},h('b',null,o.key+'. '+o.label,o.key===rec?h('span',{cls:'badge',text:'Recommended'}):null),o.tradeoff?h('span',{text:o.tradeoff}):null,peers(o)),h('span',{cls:'dot','aria-hidden':'true'}))});
+ (els.find(e=>e.classList.contains('on'))||els[0]||{}).tabIndex=0;
+ box.onkeydown=e=>{const i=els.indexOf(document.activeElement);if(i<0)return;let j=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%els.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i-1+els.length)%els.length;
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();els[i].click();return}else return;
+  e.preventDefault();if(!locked){pick(els[j].dataset.opt);const n=$('cards').querySelector('[data-opt="'+els[j].dataset.opt+'"]');if(n)n.focus()}else els[j].focus()};
+ box.replaceChildren(...els)}
+function go(s){menu(false);view=s==='plan'?'plan':s===cur_()?null:s.n;build()}
 function build(){
  if(!S)return;const open=cur_(),last=S.steps[S.steps.length-1];
  mode=whole()&&(view==='plan'||(view==null&&!open))?'plan':last?'step':'wait';
- $('app').classList.toggle('split',mode!=='wait');frame.hidden=mode!=='step';$('plan').hidden=mode!=='plan';$('foot').hidden=mode!=='step';
- if(mode==='wait'){$('sofar').hidden=true;$('nav').replaceChildren();$('q').textContent='Waiting for the first question.';$('sub').replaceChildren();$('seg').replaceChildren();status('');$('hint').hidden=true;return}
- if(mode==='plan'){wholeView(last);decided();return}
- pend=null;$('hint').hidden=true;status('');
+ $('title').textContent=typeof S.title==='string'&&S.title?S.title:'Consulting';
+ $('panel').hidden=mode!=='step';$('wpanel').hidden=$('doc').hidden=mode!=='plan';$('rev').hidden=true;$('hint').hidden=true;line($('else'),'');line($('lede'),'');line($('st'),'');
+ if(mode==='wait'){setCount('');$('q').textContent='Waiting for the first question.';$('cards').hidden=true;$('hr').hidden=$('odoc').hidden=true;return}
+ if(mode==='plan'){wholeView();fillMenu();return}
+ pend=null;$('hr').hidden=$('odoc').hidden=true;
  step=byN(view)||open||last;ro=step.decision!=null||!!step.retired;if(restStep!==step.n){restStep=step.n;openRest(false)}if(sel[step.n]==null)sel[step.n]=step.recommended;
- const i=S.steps.indexOf(step);
- $('nav').replaceChildren(arrow('Previous question',S.steps[i-1],true),pill('Question '+step.n+' · '+counts()),arrow('Next question',S.steps[i+1]||(whole()?'plan':null)));
+ setCount('Question '+step.n+' of '+Math.max(total(),step.n));
  $('q').textContent=step.question;
- $('seg').replaceChildren(...step.options.map(o=>h('button',{type:'button',role:'radio','data-opt':o.key,disabled:ro,'aria-label':'Option '+o.key+', '+o.label,onclick:()=>{sel[step.n]=o.key;sync()}},h('span',{cls:'num',text:o.key+'.'}),' '+o.label)));
- decided();sync();place();if(String(step.n)!==location.hash.slice(1))history.replaceState(null,'','#'+step.n);
+ sync();fillMenu();place();if(String(step.n)!==location.hash.slice(1))history.replaceState(null,'','#'+step.n);
 }
-/* The whole-thing view: the pending review question (or the handoff) in the sidebar; caption, badge, the whole prototype, plan.md and open.md in the frame. */
-function wholeView(last){
+/* The whole-thing view: one scroll. The pending question (if any), the whole prototype in its box, then plan.md and open.md. */
+function wholeView(){
  const P=S.frozen?null:pendingOf(),k=P?JSON.stringify([P.label,P.question,P.options,P.recommended]):'';
  if(k!==pendKey){pendKey=k;sel.p=P?P.recommended:null}pend=P;
- $('foot').hidden=!P;$('hint').hidden=!P;
- $('nav').replaceChildren(arrow('Previous question',last,true),pill(S.frozen?'Handoff':P?String(P.label):'Plan'),arrow('Next question',null));
- $('q').textContent=S.frozen?'Handoff':P?String(P.question):'Plan';status(S.frozen?'':S.reviewStatus);
- if(P){$('seg').replaceChildren(...P.options.map(o=>h('button',{type:'button',role:'radio','data-opt':o.key,'aria-label':'Option '+o.key+', '+o.label,onclick:()=>{sel.p=o.key;syncPending()}},h('span',{cls:'num',text:o.key+'.'}),' '+o.label)));syncPending()}
- else{$('seg').replaceChildren();$('sub').replaceChildren()}
- caption($('wcap'),S.frozen?'Frozen. This prototype is the spec the builder must match.':P&&P.caption);
+ setCount(S.frozen?'Handoff':P?String(P.label):'Plan');
+ $('q').textContent=S.frozen?'Handoff':P?String(P.question):'Plan';
+ line($('lede'),S.frozen?'Frozen. This prototype is the spec the builder must match.':P?P.caption:'The whole prototype and the plan. Reply in chat to change anything.');
+ line($('st'),S.frozen?'':S.reviewStatus);$('hint').hidden=!P;
+ if(P)syncPending();else $('cards').replaceChildren(),$('cards').hidden=true;
  $('rev').hidden=!!S.frozen||!((P&&P.label==='Review')||/running/.test(String(S.reviewStatus||'')));
- $('badge').textContent=S.frozen?'\u25cf Frozen \u00b7 the spec':'Whole thing';$('badge').classList.toggle('frozen',!!S.frozen);
  const src=liveOk(S.live)?String(S.live):'prototype/index.html';if(src!==protoSrc){protoSrc=src;protoRaw=null;$('proto').src=src}
  if(location.hash!=='#plan')history.replaceState(null,'','#plan');loadPlan();place()}
-function syncPending(){const o=opt(pend,sel.p)||opt(pend,pend.recommended)||pend.options[0];
- document.querySelectorAll('#seg [data-opt]').forEach(b=>b.setAttribute('aria-checked',String(o&&o.key===b.dataset.opt)));
- $('sub').replaceChildren(...(o?explain(o,o.key===pend.recommended):[]))}
-/* The page is the only thing that scrolls: each prototype frame takes its content's height, the desktop sidebar sticks only as far as it fits. */
+function syncPending(){const o=opt(pend,sel.p)||opt(pend,pend.recommended)||pend.options[0];cards(pend.options,pend.recommended,o&&o.key,k=>{sel.p=k;syncPending()},false)}
+/* The page is the only thing that scrolls: each prototype frame takes its content's height. */
 const told=new WeakMap();
 function grow(f){let d=null,px=0;try{d=f.contentDocument}catch(e){}
  if(d){if(!d.documentElement||!d.body)return;px=Math.ceil(Math.max(d.documentElement.getBoundingClientRect().height,d.body.scrollHeight))}else px=told.get(f)||0;
  if(px){if(Math.abs(f.offsetHeight-px)>=1)f.style.height=px+'px'}else f.style.height=''}
 /* A live app cannot be measured from here, so it posts {consultingHeight: <px>} (page-contract.md); only the frames' own windows are heard. */
 addEventListener('message',e=>{const v=e.data&&e.data.consultingHeight;if(typeof v!=='number'||!(v>=1))return;for(const f of [frame,$('proto')])if(e.source===f.contentWindow){told.set(f,Math.min(Math.ceil(v),100000));grow(f)}});
-function place(){const s=document.querySelector('.side');s.style.top=Math.min(0,innerHeight-s.offsetHeight)+'px';restUi(focusNow());grow(frame);grow($('proto'));grow($('rest'))}
-/* In the step frame, hide everything but the .now parts and the ancestors that hold them; returns how many parts were hidden.
-   Done here, not in the step page, so every session's old step pages get it too. Pages with no .now (or a live app) show whole. */
+function place(){restUi(focusNow());grow(frame);grow($('proto'))}
+/* In the step frame, hide everything but the .now parts and the ancestors that hold them, unless the client opened the whole thing;
+   returns how many parts the question view hides. Done here, not in the step page, so every session's old step pages get it too
+   (their .now outline is drawn in the accent here as well). Pages with no .now (or a live app) show whole with no row. */
+const NOWCSS='[data-consulting-rest]{display:none!important}.now{outline-color:#0070f3!important}@media(prefers-color-scheme:dark){.now{outline-color:#3291ff!important}}';
 function focusNow(){if(mode!=='step'||!step||loaded!==step.file)return 0;let d=null;try{d=frame.contentDocument}catch(e){}if(!d||!d.body||!d.head)return 0;
- if(!d.getElementById('consulting-focus')){const st=d.createElement('style');st.id='consulting-focus';st.textContent='[data-consulting-rest]{display:none!important}';d.head.append(st)}
+ if(!d.getElementById('consulting-focus')){const st=d.createElement('style');st.id='consulting-focus';st.textContent=NOWCSS;d.head.append(st)}
  const R=d.documentElement,B=d.body,nows=[...B.querySelectorAll('.now')],keep=new Set(),hide=new Set();
  for(const n of nows)for(let e=n;e&&e!==R;e=e.parentElement)keep.add(e);
  for(const a of keep)if(!a.closest('.now'))for(const c of a.children)if(!keep.has(c)&&!/^(SCRIPT|STYLE|TEMPLATE|LINK|META)$/.test(c.tagName))hide.add(c);
- for(const e of B.querySelectorAll('[data-consulting-rest]'))if(!hide.has(e))e.removeAttribute('data-consulting-rest');
- for(const e of hide)if(!e.hasAttribute('data-consulting-rest'))e.setAttribute('data-consulting-rest','');return hide.size}
-function restUi(n){const has=mode==='step'&&n>0;$('restbar').hidden=!has;const show=has&&restOpen;$('rest').hidden=!show;if(show)loadRest()}
-function openRest(on){restOpen=on;$('restbtn').setAttribute('aria-expanded',String(on));restUi(focusNow())}
-function loadRest(){if(!restUrl)return;const f=restUrl.split('#')[0];if(restLoaded===f){try{if($('rest').contentWindow.location.href.split('#')[1]!==restUrl.split('#')[1])$('rest').contentWindow.location.replace(restUrl)}catch(e){}}else{restLoaded=f;$('rest').src=restUrl}}
-$('restbtn').append(chev());$('restbtn').addEventListener('click',()=>openRest(!restOpen));
+ const on=restOpen?new Set():hide;
+ for(const e of B.querySelectorAll('[data-consulting-rest]'))if(!on.has(e))e.removeAttribute('data-consulting-rest');
+ for(const e of on)if(!e.hasAttribute('data-consulting-rest'))e.setAttribute('data-consulting-rest','');return hide.size}
+function restUi(n){$('restbtn').hidden=!(mode==='step'&&n>0)}
+function openRest(on){restOpen=on;$('restbtn').setAttribute('aria-expanded',String(on));$('restbtn').querySelector('span').textContent=on?'Show this question only':'Show the whole thing';restUi(focusNow());grow(frame)}
+$('restbtn').addEventListener('click',()=>openRest(!restOpen));
 function veil(){frame.classList.add('veil');clearTimeout(veilT);veilT=setTimeout(unveil,4000)}
 function unveil(){clearTimeout(veilT);place();frame.classList.remove('veil')}
 function sync(){
  const picked=opt(step,chosen()),else_=ro&&!picked,o=picked||opt(step,step.recommended)||step.options[0];
- document.querySelectorAll('#seg [data-opt]').forEach(b=>b.setAttribute('aria-checked',String(!else_&&chosen()===b.dataset.opt)));
- if(else_)$('sub').replaceChildren('You chose something else: ',h('b',{text:other(step)}));
- else if(o)$('sub').replaceChildren(...(ro?['You chose ',h('b',{text:o.key+'. '+o.label}),'. ',o.tradeoff,...peers(o)]:explain(o,o.key===step.recommended)));
- else $('sub').replaceChildren();
- if(!ro&&o&&liveOk(step.live)){const l=String(step.live),url=l+(l.includes('?')?'&':'?')+'variant='+encodeURIComponent(o.key);restUrl='';if(loaded!==url){loaded=url;frame.src=url}}
- else if(FILE.test(step.file)){const url=step.file+(o?'#option='+encodeURIComponent(o.key):'');if(loaded===step.file){try{frame.contentWindow.location.replace(url)}catch(e){}}else{loaded=step.file;veil();frame.src=url}restUrl=url;if(restOpen)loadRest()}
- else{loaded='';restUrl='';frame.removeAttribute('src')}
+ cards(step.options,step.recommended,else_?null:o&&o.key,k=>{sel[step.n]=k;sync()},ro);
+ if(else_)$('else').replaceChildren('You chose something else: ',h('b',{text:other(step)}));$('else').hidden=!else_;
+ if(!ro&&o&&liveOk(step.live)){const l=String(step.live),url=l+(l.includes('?')?'&':'?')+'variant='+encodeURIComponent(o.key);if(loaded!==url){loaded=url;frame.src=url}}
+ else if(FILE.test(step.file)){const url=step.file+(o?'#option='+encodeURIComponent(o.key):'');if(loaded===step.file){try{frame.contentWindow.location.replace(url)}catch(e){}}else{loaded=step.file;veil();frame.src=url}}
+ else{loaded='';frame.removeAttribute('src')}
 }
-/* Every answered, still-live step in plain words (question, then the chosen label or the client's own words); a row opens that step. */
-function decided(){const d=S.steps.filter(s=>s.decision!=null&&!s.retired),box=$('sofar');box.hidden=!d.length;$('sfn').textContent=d.length||'';
- const sm=box.querySelector('summary');if(!sm.querySelector('svg'))sm.append(chev());
- $('sfl').replaceChildren(...d.map(s=>{const o=opt(s,s.decision),on=mode==='step'&&s===step;return h('li',null,h('button',{type:'button','aria-current':on?'step':null,onclick:()=>go(s)},h('span',{cls:'n',text:s.n}),h('span',{cls:'q',text:s.question}),h('span',{cls:'a',text:o?o.label:other(s)})))}))}
-function counts(){const live=S.steps.filter(s=>!s.retired),d=live.filter(s=>s.decision!=null).length;return d+' decided, '+(live.length-d+(S.remaining>0?S.remaining:0))+' open'}
-function openList(){const list=$('list'),rows=h('div',{cls:'rows'});
- const fill=q=>{const m=S.steps.filter(s=>!q||(s.n+' '+s.question).toLowerCase().includes(q));if(whole()&&(!q||'plan'.includes(q)))m.push('plan');
-  rows.replaceChildren(...m.map(s=>{if(s==='plan')return h('button',{cls:'sl'+(mode==='plan'?' cur':''),type:'button','aria-current':mode==='plan'?'step':null,onclick:()=>{list.close();go('plan')}},h('span',{cls:'n'}),h('span',{cls:'t',text:'Plan'}),h('span',{cls:'a'}));
-   const on=mode==='step'&&s===step,o=opt(s,s.decision);return h('button',{cls:'sl'+(on?' cur':'')+(s.retired?' ret':''),type:'button','aria-current':on?'step':null,onclick:()=>{list.close();go(s)}},h('span',{cls:'n',text:s.n}),h('span',{cls:'t',text:s.question}),h('span',{cls:'a',text:s.retired?'No longer needed':s.decision==null?'Open':(o?o.label:other(s))}))}));
-  if(!m.length)rows.append(h('p',{cls:'none',text:'No question matches.'}));else if(!q&&S.remaining>0)rows.append(h('p',{cls:'none',text:S.remaining+' more open, not asked yet.'}));return m};
- const find=h('input',{cls:'find',type:'search',name:'find',autocomplete:'off','aria-label':'Find a question',placeholder:'Find a question'});
- find.oninput=()=>fill(find.value.trim().toLowerCase());find.onkeydown=e=>{if(e.key==='Enter'){const m=fill(find.value.trim().toLowerCase());if(m.length){list.close();go(m[0])}}};
- fill('');list.replaceChildren(find,rows);list.showModal();requestAnimationFrame(()=>{const c=rows.querySelector('.cur');if(c)c.scrollIntoView({block:'center'})})}
-$('list').addEventListener('click',e=>{if(e.target===$('list'))$('list').close()});
-/* The plan view: plan.md drawn with DOM nodes only, then one block per answered question. */
+/* The question menu: every step (number, question, chosen label or the client's words), the open one "Open",
+   a retired one dimmed "No longer needed", a Plan row once the plan exists, then how many are not asked yet. */
+function fillMenu(){if(!S)return;const rows=S.steps.map(s=>{const on=mode==='step'&&s===step,o=opt(s,s.decision),open=s.decision==null&&!s.retired;
+  return h('button',{cls:'row'+(s.retired?' ret':''),type:'button',role:'listitem','aria-current':on?'step':null,onclick:()=>go(s)},h('span',{cls:'n',text:s.n}),h('span',{cls:'t',text:s.question}),h('span',{cls:'a'+(open?' open':''),text:s.retired?'No longer needed':open?'Open':(o?o.label:other(s))}))});
+ if(whole())rows.push(h('button',{cls:'row',type:'button',role:'listitem','aria-current':mode==='plan'?'step':null,onclick:()=>go('plan')},h('span',{cls:'n'}),h('span',{cls:'t',text:'Plan'}),h('span',{cls:'a'})));
+ if(S.remaining>0)rows.push(h('p',{cls:'more',text:Math.floor(S.remaining)+' more open, not asked yet.'}));
+ $('rows').replaceChildren(...rows)}
+function menu(on){$('menu').hidden=!on;$('count').setAttribute('aria-expanded',String(on))}
+$('count').addEventListener('click',()=>{const on=$('menu').hidden;if(on)fillMenu();menu(on);if(on){const c=$('rows').querySelector('[aria-current]')||$('rows').querySelector('.row');if(c)c.focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('count').focus()}});
+addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!$('menu').contains(e.target)&&!$('count').contains(e.target))menu(false)});
+/* plan.md and open.md drawn with DOM nodes only. */
 function link(label,target){let href=null,m;if((m=STEPLINK.exec(target))||(m=MEDIALINK.exec(target))||(m=/^page\/(prototype\/index\.html)$/.exec(target)))href=m[1];else{try{const u=new URL(target);if(u.protocol==='http:'||u.protocol==='https:')href=u.href}catch(e){}}
  return href&&h('a',{href,target:'_blank',rel:'noopener noreferrer','data-feedback-toolbar':true,text:label})}
 function inline(t,into){const re=/`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;let i=0,m;
@@ -238,9 +212,10 @@ function md(src){const out=document.createDocumentFragment(),L=src.replace(/\r\n
 async function text(u){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.text()}catch(e){}return null}
 async function loadPlan(){const [p,o]=await Promise.all([text('plan.md'),text('open.md')]);if(p!=null)planRaw=p;if(o!=null)openRaw=o;
  if(protoSrc==='prototype/index.html'){const t=await text('prototype/index.html');if(t!=null){if(protoRaw!=null&&t!==protoRaw)try{$('proto').contentWindow.location.reload()}catch(e){}protoRaw=t}}
- if(!S)return;const key=(planRaw||'')+'\u0000'+(openRaw||'');if(key===planKey)return;planKey=key;
- $('doc').replaceChildren(planRaw!=null?md(planRaw):'');$('odoc').hidden=openRaw==null;$('odoc').replaceChildren(openRaw!=null?md(openRaw):'')}
-/* What Agentation's copy button puts on the clipboard depends on what is on screen. */
+ if(!S||mode!=='plan')return;$('hr').hidden=$('odoc').hidden=openRaw==null;$('doc').hidden=planRaw==null;
+ const key=(planRaw||'')+'\u0000'+(openRaw||'');if(key===planKey)return;planKey=key;
+ $('doc').replaceChildren(planRaw!=null?md(planRaw):'');$('odoc').replaceChildren(openRaw!=null?md(openRaw):'')}
+/* What the comment tool's copy button puts on the clipboard depends on what is on screen. */
 function detail(){try{const d=loaded===step.file&&frame.contentWindow.consultingDetail;if(typeof d==='string')return d.slice(0,500).replace(/\s+/g,' ').trim()}catch(e){}return''}
 function head(){if(mode==='plan'){const o=pend&&(opt(pend,sel.p)||opt(pend,pend.recommended)||pend.options[0]);return o?{t:'Question: '+pend.question+'\nAnswer: '+o.key+'. '+o.label,fb:false}:{t:'Plan feedback',fb:true}}if(mode!=='step')return null;
  if(ro)return{t:'Feedback on question '+step.n+': '+step.question+'\nRecorded answer: '+shown(step),fb:true};
@@ -254,13 +229,19 @@ async function poll(){try{const r=await fetch('session.json',{cache:'no-store'})
   if(first){const a=location.hash.slice(1);if(a==='plan')view='plan';else if(byN(+a)&&byN(+a)!==o)view=+a}else if(g!==sig)view=null;
   sig=g;build()}else if(mode==='plan')loadPlan()}catch(e){}}
 addEventListener('hashchange',()=>{if(!S)return;const a=location.hash.slice(1);if(a==='plan'){if(whole()&&mode!=='plan')go('plan')}else{const s=byN(+a);if(s&&!(mode==='step'&&s===step))go(s)}});
-poll();setInterval(poll,2000);setInterval(place,400);addEventListener('resize',place);frame.addEventListener('load',unveil);$('proto').addEventListener('load',place);$('rest').addEventListener('load',place);
-/* Agentation is the one place to comment and copy. It starts collapsed; the client opens it. Once open, its Copy button always works here:
-   with comments it copies the text for this view plus Agentation's own output; with none it copies an open question's answer alone. */
+poll();setInterval(poll,2000);setInterval(place,400);addEventListener('resize',place);frame.addEventListener('load',unveil);$('proto').addEventListener('load',place);
+/* The comment tool is the one place to comment and copy. It starts collapsed (restyled: a white round button, thin border, grey icon,
+   fixed bottom-right); the client opens it. Once open, its Copy button always works here: with comments it copies the text for
+   this view plus the tool's own output; with none it copies an open question's answer alone. */
 {const s=document.createElement('script');s.src='vendor/agentation.js';s.onload=()=>{
  window.mountAgentation($('agn'),{copyToClipboard:false,useHashLocation:true,appName:'Consulting',onCopy:out=>{const x=head();if(x)put(x.t+'\n\n'+out,x.fb?'Feedback copied':'Answer copied')}});
  const wire=()=>{const host=document.querySelector('agentation-toolbar'),r=host&&host.shadowRoot;if(!r)return setTimeout(wire,200);
-  const sh=new CSSStyleSheet();sh.replaceSync('button[aria-label="Copy feedback"]:disabled{pointer-events:none!important;opacity:1!important}');
+  const C='[class*="toolbarContainer___"][class*="collapsed___"]',sh=new CSSStyleSheet();
+  sh.replaceSync('button[aria-label="Copy feedback"]:disabled{pointer-events:none!important;opacity:1!important}'+
+   C+'{background:transparent!important;box-shadow:none!important}'+C+' [class*="toggleContent___"]{color:var(--sub)!important}'+
+   C+' [class*="toggleContent___"]::before{inset:2px!important;background:var(--bg)!important;box-shadow:0 0 0 1px var(--line2),0 2px 8px rgb(0 0 0/.08)!important}'+
+   C+' [class*="toggleContent___"]:hover{color:var(--fg)!important}'+C+' [class*="toggleIcon___"]{display:none!important}'+
+   C+' [class*="toggleContent___"]::after{content:"";position:relative;width:16px;height:16px;background:currentColor;-webkit-mask:url(\'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"%3E%3Cpath d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="black" stroke-width="1.5" stroke-linejoin="round"/%3E%3C/svg%3E\') center/16px no-repeat;mask:url(\'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"%3E%3Cpath d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="black" stroke-width="1.5" stroke-linejoin="round"/%3E%3C/svg%3E\') center/16px no-repeat}');
   const keep=()=>{if(!r.adoptedStyleSheets.includes(sh))r.adoptedStyleSheets=[...r.adoptedStyleSheets,sh]};keep();setInterval(keep,1000);
   r.addEventListener('click',e=>{const b=r.querySelector('button[aria-label="Copy feedback"]');if(!b||!b.disabled||!r.querySelector('button[aria-label="Exit"]'))return;const q=b.getBoundingClientRect();if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom){e.stopPropagation();const x=head();if(!x)return;if(x.fb)toast('Add a comment first');else put(x.t,'Answer copied')}},true)};wire()};document.body.append(s)}
 })();</script>
