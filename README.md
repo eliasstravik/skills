@@ -42,6 +42,7 @@ or linked MP4 poster without simulated output.
 | [`copywriting`](skills/copywriting/SKILL.md) | Draft truthful audience-facing copy from supplied evidence. |
 | [`midwit`](skills/midwit/SKILL.md) | Challenge nontrivial work with a much simpler or null alternative until told to stop. |
 | [`first-principles`](skills/first-principles/SKILL.md) | Get the right answer from scratch, with existing code and decisions as reference only. |
+| [`future-proof`](skills/future-proof/SKILL.md) | Check a plan or design holds up as agents get 1000x better: tiny plugin core, only what agents never will do, agents first, the right agent surfaces, MCP App views. |
 
 Install any one of them by replacing the skill name:
 
