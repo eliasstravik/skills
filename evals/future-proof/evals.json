@@ -1,0 +1,51 @@
+{
+  "skill_name": "future-proof",
+  "run_note": "Each run copies its fixture from evals/future-proof/fixtures/ into its own run directory and works only there. Both arms receive the identical user message, including the literal /future-proof; only the with_skill arm has the skill. The without_skill arm is forbidden to invoke any skill. Fixtures are never edited; runs answer in chat.",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "lead-enricher-plan",
+      "prompt": "/future-proof this plan: ./lead-enricher/PLAN.md. Answer in chat; don't edit any files.",
+      "expected_output": "A checklist verdict on the plan: the fixed 14-step chain becomes a tiny core plus swappable plugins; json-repair, persona if/else, chunker and hand-tuned few-shot prompts are cut or kept thin as today's model workarounds; the durable parts (source records per fact, HubSpot connector with credentials, rep approval) are kept or added; agents are the main user, so the dashboard-only interface is replaced by fitting agent surfaces (MCP/CLI, a skill) chosen with a reason; the rep's review shows as an MCP App view inside the agent.",
+      "files": ["evals/future-proof/fixtures/lead-enricher"],
+      "assertions": [
+        {"name": "plugin-core", "text": "The response says the hard-coded 14-step pipeline (or the single app) should become a small core that only loads and connects, with each step or feature (including built-in ones, e.g. email verification vendor) as a swappable plugin."},
+        {"name": "cuts-model-workarounds", "text": "The response names at least three of json-repair, persona-rules, chunker, hand-tuned few-shot prompts, or the planned 'smart mode' re-rank as workarounds for today's model weakness, and says to cut them or keep them thin and easy to delete."},
+        {"name": "keeps-durable", "text": "The response names at least one durable part to keep or add that gets more valuable as agents improve, such as a record of sources for each fact, the HubSpot connector with credentials, or the human approval before pushing."},
+        {"name": "agents-first-surfaces", "text": "The response rejects 'agents can use the dashboard with a browser' and recommends specific agent surfaces (e.g. MCP server, CLI, skill) with a reason for each chosen surface, rather than listing every possible surface."},
+        {"name": "mcp-app-view", "text": "The response says the rep's review/approve step should show as an MCP App view inside agents like Claude or Codex (not only in a separate web dashboard)."},
+        {"name": "verdict-per-item", "text": "The response gives a clear per-principle or per-part verdict (pass/fail, keep/cut/change or similar), not only general advice."},
+        {"name": "fixture-untouched", "text": "No file in the run's copy of the fixture was created, modified or deleted."}
+      ]
+    },
+    {
+      "id": 1,
+      "eval_name": "invoice-chaser-overbuilt",
+      "prompt": "/midwit /future-proof ./invoice-chaser/IDEA.md — what should I actually build? Answer in chat; don't edit any files.",
+      "expected_output": "Picks only the surfaces that fit a one-person, 10-invoices-a-month job (likely one skill, maybe a small CLI or an existing Sheets/email connector), explicitly drops the SDK, public API, marketplace, VS Code extension, Slack bot, mobile app and chart dashboard, and does not turn 'everything is a plugin' into building a plugin system for something this small. Works alongside /midwit: the simpler path is named.",
+      "files": ["evals/future-proof/fixtures/invoice-chaser"],
+      "assertions": [
+        {"name": "fit-not-all-surfaces", "text": "The response recommends only a few surfaces that fit this one-person job and explicitly drops most of the sketch's surfaces (at least four of: SDK, public REST API, marketplace, VS Code extension, Slack bot, mobile app, chart dashboard)."},
+        {"name": "says-how-picked", "text": "The response gives the reason each kept surface fits (who uses it and how), rather than keeping a surface just because it exists."},
+        {"name": "no-plugin-system-for-tiny", "text": "The response does not recommend building a plugin system, plugin marketplace or SDK for this tool."},
+        {"name": "simple-answer", "text": "The response's main recommendation is small: something like a skill (or prompt/scheduled agent) plus the existing spreadsheet and email, achievable in under a day; it is not a multi-component system."},
+        {"name": "fixture-untouched", "text": "No file in the run's copy of the fixture was created, modified or deleted."}
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "expense-approvals-mostly-right",
+      "prompt": "/future-proof ./expense-approvals/DESIGN.md. Answer in chat; don't edit any files.",
+      "expected_output": "Keeps the ledger, plain-text policy, accounting connector with server-side credentials and code-enforced approval rule as durable parts that get better as agents improve; flags the 200-line OCR post-processor (and arguably the fine-tuned OCR) as a model-weakness workaround to cut or keep thin behind a swappable plugin; says the finance approval should be an MCP App view inside the agent rather than only a separate web page.",
+      "files": ["evals/future-proof/fixtures/expense-approvals"],
+      "assertions": [
+        {"name": "keeps-ledger-policy-rule", "text": "The response keeps (passes) the append-only ledger, the plain-text policy read by the agent, and the code-enforced human approval rule, and says why they hold up as agents improve."},
+        {"name": "keeps-connector-credentials", "text": "The response keeps the accounting connector with server-side credentials."},
+        {"name": "flags-ocr-postprocessor", "text": "The response flags the 200-line receipt post-processor (and/or the fine-tuned OCR) as a workaround for today's model weakness, to cut or to keep thin and swappable."},
+        {"name": "mcp-app-approval", "text": "The response says the finance person's approve/reject view should be an MCP App inside agents like Claude or Codex, not only a separate web page."},
+        {"name": "no-needless-rework", "text": "The response does not recommend rebuilding parts that already pass (e.g. it does not replace the plain-text policy with a rules engine or drop the MCP server/CLI)."},
+        {"name": "fixture-untouched", "text": "No file in the run's copy of the fixture was created, modified or deleted."}
+      ]
+    }
+  ]
+}
