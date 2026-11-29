@@ -48,7 +48,7 @@ parts are tracked only as open nodes of the design tree in `consultation.md`.
 **The thing, never a recap.** The prototype and every step page show the thing itself, not a record of
 the interview: no "so far" list, settings table or summary of earlier answers, and no tool calls, config or
 code the client would not meet in the thing (those belong in `plan.md`). Earlier answers appear only built
-into the thing. The shell's "Decisions so far" drawer is the one place that lists them.
+into the thing. The shell's question menu is the one place that lists them.
 
 **Look.** Screens follow the /ui skill's design guidelines: fetch `uidotsh://ui/design-guidelines` and the
 guideline files for what is being built before the skeleton, and keep to them in every later screen. The
@@ -78,7 +78,7 @@ question is asked, with exactly two changes.
   does. The rest of the prototype stays as decided. Options must differ in kind (layout, hierarchy,
   behaviour, rule, wording), never only a colour swap, and use the same data. Interactive options are
   playable.
-- **This question's part is outlined** with class `now` (an accent outline), shown in place even though it
+- **This question's part is outlined** with class `now` (a 2px blue outline), shown in place even though it
   was left out of the prototype until now. The outlined part is visible as the page opens: when it lives
   behind a tap (a sheet, a menu, a settings screen), the step page opens with it shown. Everything this
   question's options change sits inside a `now` element: the shell shows only the `now` parts at first
@@ -160,21 +160,21 @@ In this example the `<…>` value is a placeholder; the real file holds an integ
 | Key | Rule |
 | --- | --- |
 | `rev` | Integer, plus one on every write. |
-| `steps[].n` | 1, 2, 3… without gaps, in order; equals the chat `Question <n> · <decided> decided, <open> open`. One more than the highest `n` when the step is created. |
+| `steps[].n` | 1, 2, 3… without gaps, in order; equals the chat `Question <n> of <m>`. One more than the highest `n` when the step is created. |
 | `kind` | What the options differ in: `ui` (look, layout, motion), `logic` (rules, states), `diagram` (structure, flow), `media` (real existing things), `examples` (words, names, numbers, policies). |
 | `file` | Must match `^steps/[0-9]+-[a-z0-9-]+\.html$`. |
 | `live` | `null`, or the shared scratch-app URL, `https://…` or `http://127.0.0.1…`. |
 | `options` | One to four written options, keys `"1"`, `"2"`… equal to the chat option numbers. The trailing `Other` is never listed. |
-| `label` | Short, a few words. The page stacks the options one per line under the question and wraps long labels. |
+| `label` | Short, a few words. The page shows each option as a choice card under the question and wraps long labels. |
 | `tradeoff` | One or two short sentences. The chat option reads `<label>. <tradeoff>`. <peers>`. |
 | `peers` | One short sentence: who does it this way and why, or `No close example found.`, by [prior art](prior-art.md#in-the-options). Required on a discovery step's options; absent on `pending`. |
-| `sources` | `[{"name", "url"}]`, an `http(s)` source for each example in `peers`, each also in `references/prior-art.md`; `[]` when there is none. The page links them under the option. |
+| `sources` | `[{"name", "url"}]`, an `http(s)` source for each example in `peers`, each also in `references/prior-art.md`; `[]` when there is none. The page links them inside the option's card. |
 | `recommended` | Always `"1"`: the recommended option is listed first, in chat and here. Earlier answered steps keep the key they had. |
 | `decision` | `null` until answered; then an option key, or `Other — <the client's exact words>`. |
 | `note` | What the client typed beyond the option, plus any `Details:` line; else `null`. |
 | `feedback` | The pasted answer from `## Page Feedback` on, verbatim; else `null`. |
 | `retired` | `true` when a later change made the question moot. The step keeps its number and last `decision`. |
-| `remaining` | Integer: open design-tree nodes not yet given a step. No cap and no target; the tree alone sets it, and it may grow as answers open new branches. The shown counts are derived: decided = answered, unretired steps; open = unanswered, unretired steps + `remaining`. |
+| `remaining` | Integer: open design-tree nodes not yet given a step. No cap and no target; the tree alone sets it, and it may grow as answers open new branches. The shown count is derived: `Question <n> of <m>`, with m = every step in `steps` (retired ones too, so n never exceeds m) plus `remaining`. |
 | `plan` | `true` once `page/plan.md` and `page/open.md` exist. |
 | `reviewStatus` | `null`, or one of the exact strings in [review](review-and-handoff.md#reviewstatus). |
 | `pending` | `null`, or the review gate, round-cap question or final check while it waits: `{"label", "question", "options", "recommended", "caption"}`, with `label` one of `Review`, `Review limit`, `Final check`, and `options` shaped like step options and `recommended` `"1"`. Never set while a step is open. |
@@ -188,44 +188,53 @@ text. `scripts/serve.sh` refuses a manifest that breaks these rules with exit 3 
 
 The agent never writes any of this; it only writes the manifest and the files.
 
-- The Agentation toolbar, collapsed until the client opens it. With no steps, "Waiting for the first
-  question."
-- From 1024px wide, a left sidebar holds the navigation (a "Question n · d decided, o open" pill between previous
-  and next arrows, opening a question list), the question, the options (one full-width button per line,
-  the recommended one preselected) and the explanation (`<label> · Recommended. <tradeoff>`, then the option's `peers` and its `sources` as links); the frame
-  fills the rest. Narrower screens stack them: the question, the options right under it, then the frame.
-- **One scroll.** The page is the only thing that scrolls; nothing is pinned on narrow screens. Each frame
-  takes its content's full height; a `live` app on another origin takes the height it reports
-  ([above](#scratch-app-prototype)), with 80% of the window only until it does. The desktop sidebar stays in view while it fits the window and otherwise scrolls with the page.
-- **Decisions so far:** once a step is answered, a drawer below everything about the question: under the prototype on narrow screens (desktop: at the end of the
-  sidebar), closed by default, headed "Decisions so far" with the count. Open, it lists every answered,
-  unretired step in order: its number, question and the chosen option's label or the client's own words;
-  a row opens that step. It is built from `session.json` alone; the agent never writes a summary of
-  decisions anywhere on the page.
-- **A step:** the step page (or, while open, `live` with `?variant=<key>`), with no caption; picking an
-  option switches the frame to that option. **Only the question's part shows:** in the frame the shell
-  hides everything but the `now` elements and the ancestors that hold them, then shows a divider "The
-  whole thing", closed by default on every step, phone and desktop alike. Tapping it opens the full step
-  page below, at the same option, with the part outlined in place. A step page with no `now` element, and
-  a `live` app, show whole with no divider. An answered step is read-only: "You chose <key>. <label>".
+- **Look.** One column on every screen width, never a sidebar: a top bar, then the content at most 720px
+  wide. Neutral greys, hairline borders, the shipped Inter font, and one accent, blue, used only for the
+  picked card, keyboard focus and the question's `now` outline (the shell draws an old step page's `now`
+  outline in blue too). Theme follows the system. Body text 16px below 640px wide, 14px from 640px up;
+  the question 20px on a phone, 24px from 640px up. Every control takes taps over at least 44×44px.
+- **Top bar.** The consultation's `title` (hidden below 640px) and the count, `Question <n> of <m>`
+  (m as in [the manifest](#the-manifest-sessionjson)). The top bar scrolls away with the page.
+- **Question menu.** The count opens it; a tap outside or Escape closes it. It lists every step: number,
+  question, and the chosen label or the client's own words; the open one reads "Open" in blue; a retired
+  one is dimmed and reads "No longer needed". A "Plan" row follows once the plan exists, then
+  "<k> more open, not asked yet." while `remaining` > 0. A row opens that question. The menu is the only
+  list the page builds from `session.json`; there are no previous/next arrows, no search box and no
+  "Decisions so far" drawer.
+- **Options.** One choice card per option under the question: `<key>. <label>` (option 1 with a small grey
+  "Recommended" badge), the tradeoff, then the option's `peers` with its `sources` as links, and a radio
+  dot on the right. The recommended card starts picked; picking a card switches the prototype to that
+  option and is what Copy sends. There is no Other card: the client types it.
+- **One scroll.** The page is the only thing that scrolls; nothing is pinned. Each frame takes its
+  content's full height; a `live` app on another origin takes the height it reports
+  ([above](#scratch-app-prototype)), with 80% of the window only until it does.
+- **A step:** under the cards, the step page (or, while open, `live` with `?variant=<key>`) in a bordered
+  box. **Only the question's part shows:** the shell hides everything but the `now` elements and the
+  ancestors that hold them; a grey row at the box's foot, "Show the whole thing", closed on every step,
+  shows the full step page in the same box, at the same option, with the part outlined in place ("Show
+  this question only" goes back). A step page with no `now` element, and a `live` app, show whole with no
+  row. An answered step is read-only: the chosen card stays picked and the others are dimmed and not
+  clickable; a picked `Other` shows "You chose something else: <words>" under the cards.
 - **The whole-thing view** (`#plan`, and whenever no step is open and `plan`, `pending` or `frozen` is
-  set): in the frame, the pending question's caption, a badge, the current whole prototype
-  (`prototype/index.html`, or the top-level `live`), then `plan.md` and `open.md` rendered. The badge reads `Whole thing`, or
-  `● Frozen · the spec` once `frozen`.
-  - At the review gate and while a round runs (`reviewStatus` `… running …`), a dashed accent box reads
-    "Reviewer is reading the handoff…" above the prototype.
-  - With `pending`: the sidebar shows `pending.label` in place of "Question n · d decided, o open", the question,
-    its options with the recommended one preselected, the explanation, the `reviewStatus` line, and "Answer
-    in chat, or copy it from here, as with any question."
-  - Once `frozen`: the sidebar shows `Handoff`, and the frame's caption reads "Frozen. This prototype is the
+  set): one scroll of the heading, a grey line, the whole prototype in its box (`prototype/index.html`, or
+  the top-level `live`), then `plan.md`, a rule, and `open.md` rendered.
+  - Otherwise: the count and heading read `Plan`; the line reads "The whole prototype and the plan. Reply
+    in chat to change anything."; then the `reviewStatus` line.
+  - With `pending`: the count reads `pending.label`, the heading is the question, the line is its
+    `caption`, then the same cards and badge, the `reviewStatus` line and "Answer in chat, or copy it from
+    here, as with any question." The menu still works.
+  - At the review gate and while a round runs (`reviewStatus` `… running …`), a box with a dashed blue
+    border reads "Reviewer is reading the handoff…" above the prototype.
+  - Once `frozen`: the count and heading read `Handoff`, and the line reads "Frozen. This prototype is the
     spec the builder must match."
-  - Otherwise: `Plan` and the `reviewStatus` line.
 - In `plan.md` and `open.md` a Markdown link is live only when it targets `page/steps/NN-slug.html`
   (optionally `#option=<key>`), `page/media/<file>`, `page/prototype/index.html` or an `http(s)` URL.
+- **Comment and copy.** The comment tool sits collapsed as a small white round button with a thin border
+  and a grey icon, fixed in the bottom-right corner of the window.
 
 ## What the client copies back
 
-The page has one copy control: Agentation's "Copy feedback" button. Agentation starts collapsed on every page
+The page has one copy control: the comment tool's "Copy feedback" button. The tool starts collapsed on every page
 load; the client opens it to comment or copy, and closes it again to click inside the prototype.
 
 Open step — an answer:
@@ -257,8 +266,10 @@ and `Recorded answer: <decision as shown>`. Whole-thing view without a pending q
 
 ## Page skeleton
 
-Start `prototype/index.html` from this; every step page is a copy of it. It carries the shell's tokens, the
-outline class, and the option handler.
+Start `prototype/index.html` from this; every step page is a copy of it. It carries the shell's tokens
+(neutral greys and one blue accent; the thing's own screens use the greys and the blue only where the thing
+needs an accent), the outline class, and the option handler. The shell shows it in a bordered box, so the
+page itself draws no outer frame.
 
 ```html
 <!doctype html>
@@ -266,14 +277,16 @@ outline class, and the option handler.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THING</title>
-<style>@font-face{font-family:InterVariable;font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.woff2") format("woff2")}:root{color-scheme:light dark;--bg:#fff;--fg:#0a0a0a;--sub:#525252;--muted:#737373;--line:rgb(10 10 10/.08);--line2:rgb(10 10 10/.14);--fill:#f5f5f5;--accent:#c2410c}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#fafafa;--sub:#d4d4d4;--muted:#a3a3a3;--line:rgb(255 255 255/.09);--line2:rgb(255 255 255/.16);--fill:#1c1c1c;--accent:#fb923c}}
+<style>@font-face{font-family:InterVariable;font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/InterVariable.woff2") format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--bg2:#fafafa;--fg:#171717;--sub:#666;--line:rgb(0 0 0/.08);--line2:rgb(0 0 0/.14);--fill:#f2f2f2;--accent:#0070f3}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--bg2:#000;--fg:#ededed;--sub:#a1a1a1;--line:rgb(255 255 255/.1);--line2:rgb(255 255 255/.16);--fill:#1a1a1a;--accent:#3291ff}}
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 InterVariable,ui-sans-serif,system-ui,sans-serif;font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-font-smoothing:antialiased}
-@media(min-width:640px){body{font-size:14px;line-height:1.7143}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/24px InterVariable,ui-sans-serif,system-ui,sans-serif;font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-font-smoothing:antialiased}
+@media(min-width:640px){body{font-size:14px;line-height:20px}}
 button,textarea,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-body{display:grid;justify-items:center;align-content:start;padding:24px 20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;padding:16px}
+@media(min-width:640px){body{padding:24px}}
 .now{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
 </style>
 <body>
