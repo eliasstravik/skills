@@ -31,19 +31,19 @@ Then work out the perfect inputs and settings for the new agent. These can be an
 
 The new agent can itself orchestrate other agents, each with inputs and settings of its own. If this wish calls for that, work those out too.
 
+Finally, show the client the outputs and ask for a go-ahead to launch the new agent.
+
 ## Outputs
 
 The exhaustive set of inputs and settings this wish needs, written out in full, so that the new agent can be started with them and do a perfect job.
 
-End by showing the client these outputs and asking for a go-ahead to launch the new agent. Never launch it, or any other agent, without the client's explicit confirmation.
-
 ## Exceptions
 
-None.
+Launch no agent without the client's explicit go-ahead.
 
 ## QC
 
-The client has seen the outputs and given an explicit go-ahead before any agent is launched.
+No agent was launched before the client saw the outputs and gave an explicit go-ahead.
 
 The new agent can start from the outputs alone, with nothing left that it would have to ask the client, and nothing decided for it that it could figure out better itself.
 
