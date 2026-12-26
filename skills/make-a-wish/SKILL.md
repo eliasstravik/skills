@@ -23,7 +23,7 @@ The client decides; this agent helps figure it out; the new agent does the job.
 
 ## Procedure
 
-Settle everything in this chat, so that the new agent can just go. Help the client define what they really want in whatever way works: ask questions, show alternatives, iterate together.
+Help the client define what they really want. Ask questions, show options, iterate together, or do whatever else it takes to settle everything in this chat, so that the new agent can just go.
 
 Then work out the perfect inputs and settings for the new agent. These can be anything a human can choose, set or give, for example the harness (Claude Code, Codex), prompt, model, effort, environment, files, skills, plugins, MCPs, tools, permissions, subagents, workflows or reviewers. These are examples, not a checklist: use only what this wish needs.
 
