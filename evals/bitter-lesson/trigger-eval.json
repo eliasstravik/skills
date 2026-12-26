@@ -1,0 +1,22 @@
+[
+{"query":"/bitter-lesson","should_trigger":true},
+{"query":"/bitter-lesson how should I organise research for my newsletter?","should_trigger":true},
+{"query":"from now on in this session, ground everything you suggest in the bitter lesson. first up: how should I set up my customer support?","should_trigger":true},
+{"query":"assume agents get 10000x better, near perfect, almost free and running by the tens of thousands around the clock. with that in mind, how should we do lead research?","should_trigger":true},
+{"query":"think bitter lesson style here: I was going to write 40 rules for how the agent sorts my email. what should I do instead?","should_trigger":true},
+{"query":"keep the bitter lesson in mind while we work on this data cleaning pipeline, call me out whenever I hand-code something a better model would just do","should_trigger":true},
+{"query":"I keep building clever workarounds for what models can't do yet. Hold me to the bitter lesson for the rest of this chat. We're starting with a document parser.","should_trigger":true},
+{"query":"plan my content process as if we had ten thousand near perfect agents working day and night for basically no money","should_trigger":true},
+{"query":"apply the bitter lesson to how we do hiring interviews at my company, what would change?","should_trigger":true},
+{"query":"turn on bitter lesson mode please, then help me design an evaluation for our sales emails","should_trigger":true},
+{"query":"Who wrote The Bitter Lesson and what is the main argument in it? two sentences","should_trigger":false},
+{"query":"/midwit I want to set up kubernetes for my personal blog","should_trigger":false},
+{"query":"/future-proof check the plan in docs/plan.md against the five principles","should_trigger":false},
+{"query":"/first-principles what database layout would we choose if we built this today?","should_trigger":false},
+{"query":"what lesson did you learn from the failed deploy yesterday? write it down in notes.md, it was a bitter one","should_trigger":false},
+{"query":"how much does it cost to run 10 agents in parallel for a day with the current API prices?","should_trigger":false},
+{"query":"write a python script that removes duplicate rows from contacts.csv based on email","should_trigger":false},
+{"query":"make a lesson plan about bitter and sweet tastes for my 4th grade science class","should_trigger":false},
+{"query":"this function is slow, can you make it 10x faster? it's parse_rows in utils.py","should_trigger":false},
+{"query":"spawn three agents to review this branch and merge their findings into one list","should_trigger":false}
+]
