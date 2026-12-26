@@ -23,7 +23,7 @@ The client decides; the agent helps figure it out.
 
 ## Procedure
 
-Help the client figure out what they really want, then the perfect inputs to get it from a new agent: everything a human can choose, set and give one (prompt, model, effort, environment, files, skills, plugins, MCPs, tools, permissions and the rest). That includes the best harness, such as Claude Code or Codex, and the best mix of agents, subagents, workflows and reviewers, across harnesses if that is better.
+Help the client figure out what they really want, then the perfect inputs to get it from a new agent. Inputs can be anything a human can choose, set or give, for example the harness (Claude Code, Codex), prompt, model, effort, environment, files, skills, plugins, MCPs, tools, permissions, subagents, workflows or reviewers. These are examples, not a checklist: use only what this wish needs.
 
 ## Outputs
 
