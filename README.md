@@ -40,6 +40,7 @@ or linked MP4 poster without simulated output.
 | [`autoconsultant`](skills/autoconsultant/SKILL.md) | Carry an approved plan into an Automake setup and fresh-agent handoff. |
 | [`skill-issue`](skills/skill-issue/SKILL.md) | Shape a compact agent skill from checkable evidence. |
 | [`copywriting`](skills/copywriting/SKILL.md) | Draft truthful audience-facing copy from supplied evidence. |
+| [`make-a-wish`](skills/make-a-wish/SKILL.md) | Figure out the perfect inputs (prompt, model, environment, skills, tools, permissions and the rest) to give a new agent. |
 | [`midwit`](skills/midwit/SKILL.md) | Challenge nontrivial work with a much simpler or null alternative until told to stop. |
 | [`first-principles`](skills/first-principles/SKILL.md) | Get the right answer from scratch, with existing code and decisions as reference only. |
 | [`future-proof`](skills/future-proof/SKILL.md) | Check a plan or design holds up as agents get 1000x better: tiny plugin core, only what agents never will do, agents first, the right agent surfaces, MCP App views. |
