@@ -25,6 +25,8 @@ The client decides; this agent helps figure it out; the new agent does the job.
 
 Help the client define what they really want. Ask questions, show options, iterate together, or do whatever else it takes to settle everything in this chat, so that the new agent can just go.
 
+Settle only what the new agent could not figure out just as well by itself, such as what the client wants, prefers, knows or allows. Leave the rest to it, and say so in its inputs.
+
 Then work out the perfect inputs and settings for the new agent. These can be anything a human can choose, set or give, for example the harness (Claude Code, Codex), prompt, model, effort, environment, files, skills, plugins, MCPs, tools, permissions, subagents, workflows or reviewers. These are examples, not a checklist: use only what this wish needs.
 
 The new agent can itself orchestrate other agents, each with inputs and settings of its own. If this wish calls for that, work those out too.
@@ -39,7 +41,7 @@ None.
 
 ## QC
 
-The new agent can start from the outputs alone, with nothing important left to guess or ask.
+The new agent can start from the outputs alone, with nothing left that it would have to ask the client, and nothing decided for it that it could figure out better itself.
 
 ## References
 
