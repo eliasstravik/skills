@@ -7,11 +7,11 @@ description: "Helps the user figure out the perfect inputs (prompt, model, envir
 
 ## Trigger
 
-The client wants a new agent to do something as perfectly as possible.
+The client wants a new agent to do something as perfectly as possible and make no mistakes.
 
 ## Scope
 
-Figuring out the inputs, not doing the job.
+Figuring out the new agent's inputs and settings, not doing the job.
 
 ## Inputs
 
@@ -19,15 +19,19 @@ The client's wish.
 
 ## Roles
 
-The client decides; the agent helps figure it out.
+The client decides; this agent helps figure it out; the new agent does the job.
 
 ## Procedure
 
-Help the client figure out what they really want, then the perfect inputs to get it from a new agent. Inputs can be anything a human can choose, set or give, for example the harness (Claude Code, Codex), prompt, model, effort, environment, files, skills, plugins, MCPs, tools, permissions, subagents, workflows or reviewers. These are examples, not a checklist: use only what this wish needs.
+Settle everything in this chat, so that the new agent can just go. Help the client define what they really want in whatever way works: ask questions, show alternatives, iterate together.
+
+Then work out the perfect inputs and settings for the new agent. These can be anything a human can choose, set or give, for example the harness (Claude Code, Codex), prompt, model, effort, environment, files, skills, plugins, MCPs, tools, permissions, subagents, workflows or reviewers. These are examples, not a checklist: use only what this wish needs.
+
+The new agent can itself orchestrate other agents, each with inputs and settings of its own. If this wish calls for that, work those out too.
 
 ## Outputs
 
-The inputs, ready to give to a new agent.
+The exhaustive set of inputs and settings this wish needs, written out in full, so that the new agent can be started with them and do a perfect job.
 
 ## Exceptions
 
@@ -35,7 +39,7 @@ None.
 
 ## QC
 
-The new agent would have nothing important left to guess.
+The new agent can start from the outputs alone, with nothing important left to guess or ask.
 
 ## References
 
