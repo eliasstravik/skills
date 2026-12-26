@@ -1,0 +1,22 @@
+[
+{"query":"/make-a-wish I want my personal site to be the best landing page anyone in my field has ever seen","should_trigger":true},
+{"query":"i want to let an agent run for like a week on building me a newsletter business but honestly i dont know what i should even ask it for. can you interview me first and then give me the perfect prompt + settings to hand to it","should_trigger":true},
+{"query":"help me figure out what I should really be wishing for here: I keep saying I want more revenue for my agency, but I'm not sure that's the real thing. Once we know, I want to hand it to a fresh agent.","should_trigger":true},
+{"query":"Before I start ultracode on this, go through everything the agent would need to do it perfectly - prompt, tools, access, permissions, budget - and ask me about whatever is missing. The goal is migrating our whole knowledge base to a new structure.","should_trigger":true},
+{"query":"I'm about to switch on persistent mode for a month-long research project about sleep and performance. What does the agent need from me so it comes back with something amazing? Grill me until it has it all.","should_trigger":true},
+{"query":"don't do this yet. i want a perfect birthday trip for my dad's 70th. first help me work out exactly what to ask for and what info another agent needs, then we give it to that one","should_trigger":true},
+{"query":"I have a really messy idea for an iOS app that helps people keep in touch with old friends. Turn it into a complete brief and setup so a new agent can build it alone overnight without having to guess anything I'd care about.","should_trigger":true},
+{"query":"what's the perfect /goal for getting my test suite fast and reliable? ask me what you need, check the tools work, then write the final thing i should paste in a new session","should_trigger":true},
+{"query":"Last time I gave an agent a big job it did exactly what I said and I hated the result. This time I want to prepare properly. It's about redesigning how our support inbox gets handled. Can you help me get the ask and the setup right before anything starts?","should_trigger":true},
+{"query":"let's do a wish: an agent that keeps my finances in order all year. work out with me what it should really do, what it must never touch and when it should come back to me, then hand it over","should_trigger":true},
+{"query":"/consulting I want to rework the onboarding in our web app, ask me one question at a time and show each option on a clickable prototype","should_trigger":false},
+{"query":"Rewrite this prompt so it's clearer and shorter: 'You are a helpful assistant that reads support tickets and sorts them in billing, bug or other. Be careful and answer only with the category.'","should_trigger":false},
+{"query":"run automake on this repo to make the parser faster, 5 iterations, evaluator should compare benchmark times","should_trigger":false},
+{"query":"What's the difference between ultracode, /goal and max effort in Claude Code? When should I use which?","should_trigger":false},
+{"query":"build me a landing page for a small bakery in Uppsala, warm colors, opening hours, a map and a menu. just go with your best judgement","should_trigger":false},
+{"query":"write an implementation plan for adding CSV export to the reports page. requirements are in docs/export-spec.md and they're final","should_trigger":false},
+{"query":"draft a skill for our weekly report that follows our skill standard, with all nine sections","should_trigger":false},
+{"query":"can you write a really nice birthday wish for my colleague Anna who turns 40, funny but warm, max 4 lines","should_trigger":false},
+{"query":"Start a new agent in the background and have it review the open changes on this branch. It should report bugs only.","should_trigger":false},
+{"query":"interview me about my career so far and then write my about page from the answers, around 200 words","should_trigger":false}
+]
