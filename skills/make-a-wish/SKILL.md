@@ -35,11 +35,15 @@ The new agent can itself orchestrate other agents, each with inputs and settings
 
 The exhaustive set of inputs and settings this wish needs, written out in full, so that the new agent can be started with them and do a perfect job.
 
+End by showing the client these outputs and asking for a go-ahead to launch the new agent. Never launch it, or any other agent, without the client's explicit confirmation.
+
 ## Exceptions
 
 None.
 
 ## QC
+
+The client has seen the outputs and given an explicit go-ahead before any agent is launched.
 
 The new agent can start from the outputs alone, with nothing left that it would have to ask the client, and nothing decided for it that it could figure out better itself.
 
